@@ -34,6 +34,9 @@ UI = {
     "avatar_alt": "Ilustração de Julio: cabelo preto, bigode, barba castanha e moletom azul",
     "shortcuts": "Atalhos para categorias",
     "filter_label": "Filtrar por categoria",
+    "kinds_label": "Filtrar por tipo",
+    "empty": "Nenhum projeto desse tipo nesta categoria.",
+    "kinds": [("all", "Tudo"), ("site", "Sites"), ("blog", "Blogs e redes"), ("livro", "Livros")],
     "all": "Todos",
     "project_one": "projeto", "project_many": "projetos",
     "wip": "Em construção", "writing": "Em escrita",
@@ -65,6 +68,9 @@ UI = {
     "avatar_alt": "Illustration of Julio: black hair, moustache, brown beard and a blue hoodie",
     "shortcuts": "Category shortcuts",
     "filter_label": "Filter by category",
+    "kinds_label": "Filter by type",
+    "empty": "No projects of this type in this category.",
+    "kinds": [("all", "Everything"), ("site", "Websites"), ("blog", "Blogs & socials"), ("livro", "Books")],
     "all": "All",
     "project_one": "project", "project_many": "projects",
     "wip": "Under construction", "writing": "Still writing",
@@ -417,6 +423,13 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
   }
   .filter::-webkit-scrollbar{display:none}
 }
+.kinds{display:flex; flex-wrap:wrap; align-self:flex-start; gap:2px; padding:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm); margin-bottom:-8px}
+.kinds button{font:600 14px var(--font-body); color:var(--muted); background:none; border:0; padding:8px 14px; border-radius:var(--r-sm); cursor:pointer}
+.kinds button:hover{color:var(--ink)}
+.kinds button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
+@media (max-width:420px){ .kinds{align-self:stretch} .kinds button{flex:1; padding:8px 6px; font-size:13px} }
+
+.empty{margin:0; padding:40px 20px; text-align:center; color:var(--muted); background:var(--surface); border:1.5px dashed var(--line); border-radius:var(--r-lg)}
 
 /* Sections */
 #projetos{display:flex; flex-direction:column; gap:36px}
@@ -506,7 +519,7 @@ footer a{color:inherit}
 @media print{
   @page{margin:14mm}
   body{background:#fff; padding:0; font-size:11pt}
-  body::before,.skip,.topbar,.filter,.hero-tiles,.invite-actions,.caret,.stats{display:none!important}
+  body::before,.skip,.topbar,.filter,.kinds,.hero-tiles,.invite-actions,.caret,.stats{display:none!important}
   .hero{display:block}
   .hero-main{display:block; border:0; padding:0}
   .me{display:none}
@@ -545,9 +558,32 @@ JS = r"""
   setFilterH();
   window.addEventListener("resize", setFilterH);
 
+  var cat = "all", kind = "all";
+  function refresh(){
+    sections.querySelectorAll(".section").forEach(function(s){
+      var n = 0;
+      s.querySelectorAll(".grid > li").forEach(function(li){
+        var ok = kind === "all" || li.dataset.kind === kind;
+        li.hidden = !ok; if(ok) n++;
+      });
+      s.hidden = (cat !== "all" && s.dataset.cat !== cat) || n === 0;
+      var c = s.querySelector(".count");
+      if(c) c.textContent = n + " " + (n === 1 ? c.dataset.one : c.dataset.many);
+    });
+    document.getElementById("vazio").hidden = !!sections.querySelector(".section:not([hidden])");
+  }
+  var kinds = document.getElementById("kinds");
+  kinds.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    kind = b.dataset.k;
+    kinds.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    refresh();
+  });
+
   function applyFilter(f, target){
+    cat = f;
     filter.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); });
-    sections.querySelectorAll(".section").forEach(function(s){ s.hidden = f !== "all" && s.dataset.cat !== f; });
+    refresh();
     var active = filter.querySelector('[data-f="' + f + '"]');
     if(active && filter.scrollWidth > filter.clientWidth){
       filter.scrollLeft = active.offsetLeft - filter.clientWidth / 2 + active.offsetWidth / 2;
@@ -644,6 +680,13 @@ def host(url):
 def li(i, lang):  # índice do idioma nas tuplas
     return 0 if lang == "pt" else 1
 
+BLOG_HOSTS = ("tumblr.com", "medium.com", "wordpress.com", "design.blog", "instagram.com", "facebook.com")
+def kind(p):
+    if p["cat"] == "livro": return "livro"
+    link = p["url"][0] if isinstance(p["url"], tuple) else p["url"]
+    if link and any(h in link for h in BLOG_HOSTS): return "blog"
+    return "site"
+
 def render_card(p, lang):
     u = UI[lang]; k = li(None, lang)
     name, desc = p["name"][k], p["desc"][k]
@@ -658,7 +701,7 @@ def render_card(p, lang):
         title, url = e(name), ""
     cls = "card is-wip" if p["status"] else "card"
     tags = f'<div class="tags">{chips}</div>' if chips else ""
-    return f'<li><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{url}</article></li>'
+    return f'<li data-kind="{kind(p)}"><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{url}</article></li>'
 
 def count_label(n, lang):
     u = UI[lang]
@@ -687,7 +730,7 @@ def render_body(lang, links):
         secs.append(
           f'<section class="section" id="{c["id"]}" data-cat="{c["id"]}" style="--c:var({c["color"]})" aria-labelledby="h-{c["id"]}">'
           f'<div class="sec-head{dark}"><div><h2 id="h-{c["id"]}">{e(c[lang][0])}</h2><p>{e(c[lang][2])}</p></div>'
-          f'<span class="count">{count_label(len(items), lang)}</span></div>'
+          f'<span class="count" data-one="{e(u["project_one"])}" data-many="{e(u["project_many"])}">{count_label(len(items), lang)}</span></div>'
           f'<ul class="grid">{"".join(render_card(p, lang) for p in items)}</ul></section>')
     d = LAST_UPDATED
     return f"""<a class="skip" href="#projetos">{e(u["skip"])}</a>
@@ -713,8 +756,9 @@ def render_body(lang, links):
     </div>
     <ul class="hero-tiles" id="atalhos" aria-label="{e(u["shortcuts"])}">{tiles}</ul>
   </header>
+  <nav class="kinds" id="kinds" aria-label="{e(u["kinds_label"])}">{"".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(n)}</button>' for k, n in u["kinds"])}</nav>
   <nav class="filter" id="filter" aria-label="{e(u["filter_label"])}">{chips}</nav>
-  <main id="projetos">{"".join(secs)}</main>
+  <main id="projetos">{"".join(secs)}<p class="empty" id="vazio" role="status" hidden>{e(u["empty"])}</p></main>
   <section class="invite" aria-labelledby="h-invite">
     <div><h2 id="h-invite">{e(u["invite_title"])}</h2><p>{e(u["invite_text"])}</p></div>
     <div class="invite-actions">
@@ -761,7 +805,7 @@ ICONS = '''<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">'''
 
-NOSCRIPT = '<noscript><style>#name,#caret,.filter{display:none!important}.hero h1 .sr-only{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}</style></noscript>'
+NOSCRIPT = '<noscript><style>#name,#caret,.filter,.kinds{display:none!important}.hero h1 .sr-only{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}</style></noscript>'
 
 FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
