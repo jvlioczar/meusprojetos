@@ -829,9 +829,7 @@ def kind(p):
 def render_card(p, lang):
     u = UI[lang]; k = li(None, lang)
     name, desc = p["name"][k], p["desc"][k]
-    chips = "".join(f'<span class="tag">{e(t[k])}</span>' for t in p["tags"])
-    if p["status"] == "wip": chips += f'<span class="tag wip">{e(u["wip"])}</span>'
-    if p["status"] == "writing": chips += f'<span class="tag wip">{e(u["writing"])}</span>'
+    chips = ""  # etiquetas removidas dos cards a pedido do Julio (2026-12-12); o card tracejado indica o que está em andamento
     link = p["url"][k] if isinstance(p["url"], tuple) else p["url"]
     if link:
         title = f'<a href="{e(link)}" target="_blank" rel="noopener">{e(name)} <span class="arrow" aria-hidden="true">↗</span></a>'
