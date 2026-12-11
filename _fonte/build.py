@@ -35,7 +35,11 @@ UI = {
     "shortcuts": "Atalhos para categorias",
     "filter_label": "Filtrar por categoria",
     "kinds_label": "Filtrar por tipo",
-    "empty": "Nenhum projeto desse tipo nesta categoria.",
+    "empty": "Nenhum projeto encontrado com esses filtros.",
+    "search_label": "Buscar projetos",
+    "search_ph": "Buscar por nome, assunto ou habilidade",
+    "skills_label": "Habilidades usadas",
+    "skill_title": "Ver projetos com esta habilidade",
     "kinds": [("all", "Tudo"), ("site", "Sites"), ("blog", "Blogs e redes"), ("livro", "Livros")],
     "all": "Todos",
     "project_one": "projeto", "project_many": "projetos",
@@ -69,7 +73,11 @@ UI = {
     "shortcuts": "Category shortcuts",
     "filter_label": "Filter by category",
     "kinds_label": "Filter by type",
-    "empty": "No projects of this type in this category.",
+    "empty": "No projects match these filters.",
+    "search_label": "Search projects",
+    "search_ph": "Search by name, topic or skill",
+    "skills_label": "Skills used",
+    "skill_title": "See projects with this skill",
     "kinds": [("all", "Everything"), ("site", "Websites"), ("blog", "Blogs & socials"), ("livro", "Books")],
     "all": "All",
     "project_one": "project", "project_many": "projects",
@@ -320,6 +328,107 @@ PROJECTS = [
 ]
 
 # ------------------------------------------------------------------
+# HABILIDADES usadas em cada projeto (aparecem no card e entram na busca)
+# ------------------------------------------------------------------
+SKILL_NAMES = {
+  "design":   ("Design gráfico", "Graphic design"),
+  "editorial":("Design editorial", "Editorial design"),
+  "uxui":     ("UX/UI", "UX/UI"),
+  "web":      ("Desenvolvimento web", "Web development"),
+  "curadoria":("Curadoria", "Curation"),
+  "pesquisa": ("Pesquisa", "Research"),
+  "escrita":  ("Escrita", "Writing"),
+  "criativa": ("Escrita criativa", "Creative writing"),
+  "blogging": ("Blogging", "Blogging"),
+  "social":   ("Social media", "Social media"),
+  "video":    ("Edição de vídeo", "Video editing"),
+  "dados":    ("Visualização de dados", "Data visualisation"),
+  "comunidade":("Gestão de comunidade", "Community management"),
+  "traducao": ("Tradução", "Translation"),
+}
+
+LIB = ["curadoria", "pesquisa", "uxui", "web"]           # bibliotecas da BiblioVerse
+GUIA = ["escrita", "pesquisa", "uxui", "web"]            # guias Para Iniciantes e de argumentação
+CAT = ["pesquisa", "curadoria", "uxui", "web"]           # catálogos e rankings
+
+# chave: (categoria, nome em português)
+SKILLS = {
+  ("design", "Biblioteca de Design"): LIB,
+  ("design", "Brazuca Design"): ["blogging", "escrita", "design"],
+  ("design", "Pôsteres"): ["curadoria", "design", "blogging"],
+  ("design", "Biblioteca de Fotografia"): LIB,
+  ("design", "Biblioteca de Mídia Impressa"): LIB,
+  ("design", "Biblioteca de Arte"): LIB,
+  ("ia", "Biblioteca de IAs"): LIB,
+  ("ia", "Timeline da IA"): ["pesquisa", "dados", "uxui", "web"],
+  ("ia", "Curated AI"): CAT,
+  ("ia", "Website Checkup"): ["web", "pesquisa", "escrita"],
+  ("inter", "Brasileiros na Austrália"): ["curadoria", "pesquisa", "escrita", "uxui", "web"],
+  ("inter", "Austrália Para Todos"): ["blogging", "escrita"],
+  ("inter", "Austrália vs Brasil"): ["dados", "design", "pesquisa"],
+  ("inter", "G'day Julio"): ["social", "video", "criativa"],
+  ("inter", "Biblioteca de Idiomas"): LIB,
+  ("inter", "Biblioteca de Viagem"): LIB,
+  ("inter", "Cultura Australiana"): ["pesquisa", "escrita", "traducao", "uxui", "web"],
+  ("inter", "Cultura Brasileira"): ["pesquisa", "escrita", "traducao", "uxui", "web"],
+  ("inter", "Brisbane Vegan Guide"): ["curadoria", "pesquisa", "uxui", "web"],
+  ("inter", "Brisbanised"): ["escrita", "pesquisa", "traducao", "uxui", "web"],
+  ("inter", "Brasileiros em Brisbane"): ["curadoria", "pesquisa"],
+  ("inter", "Brissy Op Shops"): ["curadoria", "pesquisa", "uxui", "web"],
+  ("pens", "Teste de Visão Moral"): ["escrita", "pesquisa", "uxui", "web"],
+  ("pens", "Teste de Coerência"): ["escrita", "pesquisa", "uxui", "web"],
+  ("pens", "Novo Iluminismo"): ["blogging", "escrita"],
+  ("pens", "Veganismo-S"): ["blogging", "escrita"],
+  ("pens", "Biblioteca de Racionalidade"): LIB,
+  ("pens", "Biblioteca de Filosofia"): LIB,
+  ("pens", "Política Para Iniciantes"): GUIA,
+  ("pens", "Ética Para Iniciantes"): GUIA,
+  ("pens", "Biblioteca de Conspirações"): LIB,
+  ("pens", "Guia de Argumentação Pelos Animais"): GUIA + ["traducao"],
+  ("pens", "Guia de Argumentação Pelos Humanos"): GUIA,
+  ("pens", "Sentience and Ethics (Senciência e Ética)"): ["pesquisa", "escrita", "traducao", "uxui", "web"],
+  ("pens", "Ciência Para Iniciantes"): GUIA,
+  ("livro", "Meu Mundo em Listas"): ["criativa", "editorial"],
+  ("livro", "Guia de Argumentação Pelos Animais"): ["escrita", "pesquisa", "editorial"],
+  ("livro", "Veganismo Baseado em Evidências"): ["escrita", "pesquisa"],
+  ("livro", "10 Anos Sem Matar Animais"): ["criativa"],
+  ("cur", "BiblioVerse"): ["curadoria", "design", "uxui", "web"],
+  ("cur", "Biblioteca de Redes Sociais"): LIB,
+  ("cur", "Biblioteca de Listas"): LIB,
+  ("guia", "Guia de Alimentos Éticos"): ["pesquisa", "curadoria", "dados", "uxui", "web"],
+  ("guia", "Biblioteca Antigolpe"): LIB,
+  ("hom", "Arli Prado"): ["escrita", "design", "web"],
+  ("out", "IV"): ["curadoria", "blogging"],
+  ("out", "BBIE"): ["curadoria", "blogging"],
+  ("esp", "GOATs"): CAT,
+  ("esp", "Lendas do Futebol Brasileiro"): CAT,
+  ("esp", "Os Maiores Clubes do Futebol Mundial"): ["pesquisa", "dados", "uxui", "web"],
+  ("esp", "Biblioteca de eSports"): LIB,
+  ("esp", "Valorant Spikers"): ["comunidade", "social"],
+  ("out", "Biblioteca de Programação"): LIB,
+  ("out", "Biblioteca de Games"): LIB,
+  ("out", "Biblioteca de Música"): LIB,
+  ("out", "Tipos de Rock"): ["pesquisa", "dados", "escrita", "uxui", "web"],
+  ("out", "Música Brasileira"): CAT + ["traducao"],
+  ("out", "The Love Theory"): ["escrita", "pesquisa", "uxui", "web"],
+  ("out", "Biblioteca de História"): LIB,
+  ("out", "Biblioteca de True Crime"): LIB,
+  ("out", "Biblioteca de Premiações"): LIB,
+  ("out", "My Music Taste"): ["dados", "design", "uxui", "web"],
+  ("out", "Biblioteca de Dados"): LIB,
+  ("out", "Biblioteca de Web3"): LIB,
+  ("out", "Biblioteca de Organização"): LIB,
+  ("out", "Biblioteca de Emprego"): LIB,
+  ("out", "App de organização"): ["uxui"],
+  ("out", "Teoria Musical"): ["escrita", "uxui"],
+  ("dev", "Como Fazer Amigos"): ["escrita", "pesquisa", "uxui", "web"],
+}
+for _p in PROJECTS:
+    _k = (_p["cat"], _p["name"][0])
+    assert _k in SKILLS, f"faltam habilidades para {_k}"
+    _p["skills"] = SKILLS[_k]
+
+# ------------------------------------------------------------------
 # CSS
 # ------------------------------------------------------------------
 CSS = r"""
@@ -423,11 +532,21 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
   }
   .filter::-webkit-scrollbar{display:none}
 }
-.kinds{display:flex; flex-wrap:wrap; align-self:flex-start; gap:2px; padding:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm); margin-bottom:-8px}
+.tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:-8px}
+.search{flex:1 1 280px; position:relative}
+.search::before{content:""; position:absolute; left:16px; top:50%; width:13px; height:13px; margin-top:-8px; border:2px solid var(--muted); border-radius:50%; pointer-events:none}
+.search::after{content:""; position:absolute; left:29px; top:50%; width:7px; height:2px; margin-top:5px; background:var(--muted); transform:rotate(45deg); pointer-events:none}
+.search input{width:100%; font:500 15px var(--font-body); color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm); padding:11px 16px 11px 44px}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:3px solid var(--c-ia); outline-offset:2px; border-color:var(--ink)}
+.kinds{display:flex; flex-wrap:wrap; gap:2px; padding:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm)}
 .kinds button{font:600 14px var(--font-body); color:var(--muted); background:none; border:0; padding:8px 14px; border-radius:var(--r-sm); cursor:pointer}
 .kinds button:hover{color:var(--ink)}
 .kinds button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
-@media (max-width:420px){ .kinds{align-self:stretch} .kinds button{flex:1; padding:8px 6px; font-size:13px} }
+@media (max-width:640px){ .kinds{flex:1 1 100%} .kinds button{flex:1; padding:8px 6px; font-size:13px} }
+.skills{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px; position:relative; z-index:1}
+.skills button{font:600 11.5px/1.2 var(--font-body); color:var(--muted); background:var(--bg); border:0; border-radius:var(--r-sm); padding:4px 8px; cursor:pointer}
+.skills button:hover{background:color-mix(in srgb, var(--c) 16%, var(--surface)); color:var(--ink)}
 
 .empty{margin:0; padding:40px 20px; text-align:center; color:var(--muted); background:var(--surface); border:1.5px dashed var(--line); border-radius:var(--r-lg)}
 
@@ -519,7 +638,7 @@ footer a{color:inherit}
 @media print{
   @page{margin:14mm}
   body{background:#fff; padding:0; font-size:11pt}
-  body::before,.skip,.topbar,.filter,.kinds,.hero-tiles,.invite-actions,.caret,.stats{display:none!important}
+  body::before,.skip,.topbar,.filter,.kinds,.search,.hero-tiles,.invite-actions,.caret,.stats{display:none!important}
   .hero{display:block}
   .hero-main{display:block; border:0; padding:0}
   .me{display:none}
@@ -558,12 +677,15 @@ JS = r"""
   setFilterH();
   window.addEventListener("resize", setFilterH);
 
-  var cat = "all", kind = "all";
+  var cat = "all", kind = "all", q = "";
+  var busca = document.getElementById("busca");
+  function norm(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  sections.querySelectorAll(".grid > li").forEach(function(li){ li.dataset.text = norm(li.textContent); });
   function refresh(){
     sections.querySelectorAll(".section").forEach(function(s){
       var n = 0;
       s.querySelectorAll(".grid > li").forEach(function(li){
-        var ok = kind === "all" || li.dataset.kind === kind;
+        var ok = (kind === "all" || li.dataset.kind === kind) && (!q || q.split(/\s+/).every(function(w){ return li.dataset.text.indexOf(w) > -1; }));
         li.hidden = !ok; if(ok) n++;
       });
       s.hidden = (cat !== "all" && s.dataset.cat !== cat) || n === 0;
@@ -572,6 +694,16 @@ JS = r"""
     });
     document.getElementById("vazio").hidden = !!sections.querySelector(".section:not([hidden])");
   }
+  busca.addEventListener("input", function(){ q = norm(busca.value.trim()); refresh(); });
+  sections.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-skill]"); if(!b) return;
+    busca.value = b.dataset.skill; q = norm(b.dataset.skill);
+    cat = "all";
+    filter.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.f === "all" ? "true" : "false"); });
+    refresh();
+    var top = busca.getBoundingClientRect().top + window.scrollY - 16;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  });
   var kinds = document.getElementById("kinds");
   kinds.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
@@ -701,7 +833,9 @@ def render_card(p, lang):
         title, url = e(name), ""
     cls = "card is-wip" if p["status"] else "card"
     tags = f'<div class="tags">{chips}</div>' if chips else ""
-    return f'<li data-kind="{kind(p)}"><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{url}</article></li>'
+    sk = "".join(f'<li><button type="button" data-skill="{e(SKILL_NAMES[x][k])}" title="{e(u["skill_title"])}">{e(SKILL_NAMES[x][k])}</button></li>' for x in p["skills"])
+    skills = f'<ul class="skills" aria-label="{e(u["skills_label"])}">{sk}</ul>' if sk else ""
+    return f'<li data-kind="{kind(p)}"><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{skills}{url}</article></li>'
 
 def count_label(n, lang):
     u = UI[lang]
@@ -756,7 +890,10 @@ def render_body(lang, links):
     </div>
     <ul class="hero-tiles" id="atalhos" aria-label="{e(u["shortcuts"])}">{tiles}</ul>
   </header>
+  <div class="tools">
+  <div class="search" role="search"><label class="sr-only" for="busca">{e(u["search_label"])}</label><input type="search" id="busca" placeholder="{e(u["search_ph"])}" autocomplete="off" spellcheck="false"></div>
   <nav class="kinds" id="kinds" aria-label="{e(u["kinds_label"])}">{"".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(n)}</button>' for k, n in u["kinds"])}</nav>
+  </div>
   <nav class="filter" id="filter" aria-label="{e(u["filter_label"])}">{chips}</nav>
   <main id="projetos">{"".join(secs)}<p class="empty" id="vazio" role="status" hidden>{e(u["empty"])}</p></main>
   <section class="invite" aria-labelledby="h-invite">
@@ -805,7 +942,7 @@ ICONS = '''<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">'''
 
-NOSCRIPT = '<noscript><style>#name,#caret,.filter,.kinds{display:none!important}.hero h1 .sr-only{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}</style></noscript>'
+NOSCRIPT = '<noscript><style>#name,#caret,.filter,.kinds,.search{display:none!important}.hero h1 .sr-only{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}</style></noscript>'
 
 FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
