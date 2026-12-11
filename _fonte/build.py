@@ -217,7 +217,7 @@ PROJECTS = [
   P("pens", ("Sentience and Ethics (Senciência e Ética)", "Sentience and Ethics (Senciência e Ética)"), "https://sentienceandethics.org",
     ("Site-livro da coleção Uma Jornada pela Ética Animal, em 12 volumes, com o texto completo, lições, testes e ferramentas.", "A website-book of the 12-volume collection on animal ethics, with the full text, lessons, quizzes and tools.")),
   P("pens", ("Ciência Para Iniciantes", "Science for Beginners"), "https://cienciaparainiciantes.biblioverse.org",
-    ("Guia de ciência em três níveis: método científico, evidências, pseudociências e filosofia da ciência.", "A three-level science guide: the scientific method, evidence, pseudoscience and the philosophy of science (in Portuguese)."), tags=[T["science"]]),
+    ("Guia de ciência em três níveis: método científico, evidências, pseudociências e filosofia da ciência.", "A three-level science guide: the scientific method, evidence, pseudoscience and the philosophy of science (in Portuguese).")),
 
   # Livros
   P("livro", ("Meu Mundo em Listas", "Meu Mundo em Listas"), None,
