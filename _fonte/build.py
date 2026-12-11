@@ -113,8 +113,8 @@ CATEGORIES = [
        pt=("Pensamento Crítico", None, "Testes, guias, publicações e bibliotecas para pensar melhor, com ética e coerência."),
        en=("Critical Thinking", None, "Quizzes, guides, publications and libraries to help you think more clearly, ethically and consistently.")),
   dict(id="livro", color="--c-livro",
-       pt=("Livros", None, "Um livro publicado e dois a caminho."),
-       en=("Books", None, "One book out, two on the way.")),
+       pt=("Livros", None, "Dois livros publicados e dois a caminho."),
+       en=("Books", None, "Two books out, two on the way.")),
   dict(id="cur", color="--c-cur",
        pt=("Curadoria", None, "Hubs e coleções com curadoria humana."),
        en=("Curation", None, "Hand-picked hubs and collections, curated by real people.")),
@@ -146,7 +146,7 @@ T = {
   "aes": ("Estética", "Aesthetics"), "code": ("Programação", "Coding"), "music": ("Música", "Music"),
   "data": ("Dados", "Data"), "web3": ("Web3", "Web3"), "games": ("Games", "Gaming"),
   "prod": ("Produtividade", "Productivity"), "career": ("Carreira", "Careers"),
-  "esports": ("Esports", "Esports"), "football": ("Futebol", "Football"),
+  "esports": ("Esports", "Esports"), "football": ("Futebol", "Football"), "pdf": ("PDF grátis", "Free PDF"),
   "ethics": ("Ética", "Ethics"), "science": ("Ciência", "Science"), "rel": ("Relacionamentos", "Relationships"), "safety": ("Segurança", "Safety"),
 }
 
@@ -222,6 +222,8 @@ PROJECTS = [
   # Livros
   P("livro", ("Meu Mundo em Listas", "Meu Mundo em Listas"), None,
     ("Meu livro publicado, organizado em listas.", "My published book, told through lists (in Portuguese)."), tags=[T["pub"]]),
+  P("livro", ("Guia de Argumentação Pelos Animais", "Guia de Argumentação Pelos Animais"), "https://pelosanimais.biblioverse.org/livro/guia-de-argumentacao-pelos-animais.pdf",
+    ("O livro do guia: mais de 290 objeções ao veganismo, na versão mais forte, com o que acertam, onde falham e como responder.", "The book of the guide: more than 290 objections to veganism, in their strongest form, with what they get right, where they fail and how to answer (in Portuguese)."), tags=[T["pub"], T["pdf"]]),
   P("livro", ("Veganismo Baseado em Evidências", "Veganismo Baseado em Evidências"), None,
     ("Racionalidade, especismo e vieses no movimento vegano.", "Evidence-based veganism: rationality, speciesism and biases in the vegan movement."), "writing"),
   P("livro", ("10 Anos Sem Matar Animais", "10 Anos Sem Matar Animais"), None,
