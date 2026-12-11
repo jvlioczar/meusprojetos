@@ -544,7 +544,14 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 .kinds button:hover{color:var(--ink)}
 .kinds button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
 @media (max-width:640px){ .kinds{flex:1 1 100%} .kinds button{flex:1; padding:8px 6px; font-size:13px} }
-.skills{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px; position:relative; z-index:1}
+.skills{position:relative; z-index:1; margin-top:2px}
+.skills summary{list-style:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer; font:700 12px/1 var(--font-body); color:var(--muted); padding:6px 10px 6px 8px; border-radius:var(--r-sm); background:var(--bg)}
+.skills summary::-webkit-details-marker{display:none}
+.skills summary::before{content:""; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); transition:transform .2s ease}
+.skills[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+.skills summary:hover{color:var(--ink)}
+.skills summary .n{font-variant-numeric:tabular-nums; background:var(--surface); border-radius:var(--r-sm); padding:2px 6px}
+.skills ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px}
 .skills button{font:600 11.5px/1.2 var(--font-body); color:var(--muted); background:var(--bg); border:0; border-radius:var(--r-sm); padding:4px 8px; cursor:pointer}
 .skills button:hover{background:color-mix(in srgb, var(--c) 16%, var(--surface)); color:var(--ink)}
 
@@ -834,7 +841,8 @@ def render_card(p, lang):
     cls = "card is-wip" if p["status"] else "card"
     tags = f'<div class="tags">{chips}</div>' if chips else ""
     sk = "".join(f'<li><button type="button" data-skill="{e(SKILL_NAMES[x][k])}" title="{e(u["skill_title"])}">{e(SKILL_NAMES[x][k])}</button></li>' for x in p["skills"])
-    skills = f'<ul class="skills" aria-label="{e(u["skills_label"])}">{sk}</ul>' if sk else ""
+    skills = (f'<details class="skills"><summary>{e(u["skills_label"])} <span class="n">{len(p["skills"])}</span></summary>'
+              f'<ul>{sk}</ul></details>') if sk else ""
     return f'<li data-kind="{kind(p)}"><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{skills}{url}</article></li>'
 
 def count_label(n, lang):
