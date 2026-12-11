@@ -15,7 +15,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://meusprojetos.biblioverse.org"
-LAST_UPDATED = date(2026, 11, 5)
+LAST_UPDATED = date(2026, 12, 12)
 
 # ------------------------------------------------------------------
 # TEXTOS DA INTERFACE
@@ -30,7 +30,7 @@ UI = {
     "hello": "G'day, eu sou",
     "bio": "Designer gráfico, criador de conteúdo, curador e ativista. Brasileiro em Brisbane, com mais de 14 anos de design e um monte de projetos sobre ética, IA, intercâmbio e boas listas.",
     "socials": "Redes sociais",
-    "stats": [("14+", "anos de design"), ("50+", "projetos"), ("24", "bibliotecas")],
+    "stats": [("14+", "anos de design"), ("60+", "projetos"), ("24", "bibliotecas")],
     "avatar_alt": "Ilustração de Julio: cabelo preto, bigode, barba castanha e moletom azul",
     "shortcuts": "Atalhos para categorias",
     "filter_label": "Filtrar por categoria",
@@ -61,7 +61,7 @@ UI = {
     "hello": "G'day, I'm",
     "bio": "Graphic designer, content creator, curator and activist. A Brazilian in Brisbane with 14+ years in design and a whole bunch of projects on ethics, AI, study abroad and good lists.",
     "socials": "Social media",
-    "stats": [("14+", "years in design"), ("50+", "projects"), ("24", "libraries")],
+    "stats": [("14+", "years in design"), ("60+", "projects"), ("24", "libraries")],
     "avatar_alt": "Illustration of Julio: black hair, moustache, brown beard and a blue hoodie",
     "shortcuts": "Category shortcuts",
     "filter_label": "Filter by category",
@@ -147,7 +147,7 @@ T = {
   "data": ("Dados", "Data"), "web3": ("Web3", "Web3"), "games": ("Games", "Gaming"),
   "prod": ("Produtividade", "Productivity"), "career": ("Carreira", "Careers"),
   "esports": ("Esports", "Esports"), "football": ("Futebol", "Football"),
-  "ethics": ("Ética", "Ethics"), "safety": ("Segurança", "Safety"),
+  "ethics": ("Ética", "Ethics"), "science": ("Ciência", "Science"), "rel": ("Relacionamentos", "Relationships"), "safety": ("Segurança", "Safety"),
 }
 
 PROJECTS = [
@@ -210,12 +210,14 @@ PROJECTS = [
     ("Guia de ética em três níveis: teorias, círculo moral, metaética, ética animal, dilemas e filósofos.", "A three-level ethics guide: theories, the moral circle, metaethics, animal ethics, dilemmas and philosophers (in Portuguese)."), tags=[T["ethics"]]),
   P("pens", ("Biblioteca de Conspirações", "Conspiracy Library"), "https://biblioverse.org/conspiracy/",
     ("Teorias da conspiração, pseudociências e crenças falsas, e como desmenti-las.", "Conspiracy theories, pseudoscience and false beliefs, and how to debunk them.")),
-  P("pens", ("Guia de Argumentação Pelos Animais", "Guia de Argumentação Pelos Animais"), None,
-    ("Toda objeção merece uma boa resposta: mais de 300 argumentos contra o veganismo, na versão mais forte, com o que acertam, onde falham e como responder.", "Every objection deserves a good answer: more than 300 arguments against veganism, in their strongest form, with what they get right, where they fail and how to answer (in Portuguese and English)."), "wip", [T["ethics"]]),
-  P("pens", ("Guia de Argumentação Pelos Humanos", "Guia de Argumentação Pelos Humanos"), "https://peloshumanos.biblioverse.org",
-    ("Toda objeção à emancipação humana merece ser levada a sério: +210 argumentos contra a igual consideração entre as pessoas, na versão mais forte, com o que acertam e onde falham.", "Every objection to human emancipation deserves to be taken seriously: 210+ arguments against equal consideration between people, in their strongest form, with what they get right and where they fail (in Portuguese)."), tags=[T["ethics"]]),
-  P("pens", ("Questão de Ética", "Questão de Ética"), None,
-    ("Site-livro da coleção Uma Jornada pela Ética Animal, em 12 volumes, com lições, testes e ferramentas.", "A website-book of the 12-volume collection Uma Jornada pela Ética Animal, with lessons, quizzes and tools (in Portuguese)."), "wip", [T["ethics"]]),
+  P("pens", ("Guia de Argumentação Pelos Animais", "For the Animals: An Argument Guide"), ("https://pelosanimais.biblioverse.org", "https://fortheanimals.biblioverse.org"),
+    ("Toda objeção merece uma boa resposta: mais de 300 argumentos contra o veganismo, na versão mais forte, com o que acertam, onde falham e como responder.", "Every objection deserves a good answer: more than 300 arguments against veganism, in their strongest form, with what they get right, where they fail and how to answer."), None, [T["ethics"]]),
+  P("pens", ("Guia de Argumentação Pelos Humanos", "Guia de Argumentação Pelos Humanos"), None,
+    ("Toda objeção à emancipação humana merece ser levada a sério: +210 argumentos contra a igual consideração entre as pessoas, na versão mais forte, com o que acertam e onde falham.", "Every objection to human emancipation deserves to be taken seriously: 210+ arguments against equal consideration between people, in their strongest form, with what they get right and where they fail (in Portuguese)."), "wip", [T["ethics"]]),
+  P("pens", ("Sentience and Ethics (Senciência e Ética)", "Sentience and Ethics (Senciência e Ética)"), "https://sentienceandethics.org",
+    ("Site-livro da coleção Uma Jornada pela Ética Animal, em 12 volumes, com o texto completo, lições, testes e ferramentas.", "A website-book of the 12-volume collection on animal ethics, with the full text, lessons, quizzes and tools."), tags=[T["ethics"]]),
+  P("pens", ("Ciência Para Iniciantes", "Science for Beginners"), "https://cienciaparainiciantes.biblioverse.org",
+    ("Guia de ciência em três níveis: método científico, evidências, pseudociências e filosofia da ciência.", "A three-level science guide: the scientific method, evidence, pseudoscience and the philosophy of science (in Portuguese)."), tags=[T["science"]]),
 
   # Livros
   P("livro", ("Meu Mundo em Listas", "Meu Mundo em Listas"), None,
@@ -236,6 +238,8 @@ PROJECTS = [
   # Guias e Diretórios
   P("guia", ("Brisbane Vegan Guide", "Brisbane Vegan Guide"), "https://brisbaneveganguide.com",
     ("Restaurantes e grupos veganos em Brisbane.", "Vegan restaurants and groups around Brisbane.")),
+  P("guia", ("Brisbanised", "Brisbanised"), "https://brisbanised.com",
+    ("Enciclopédia e guia de Brisbane: o que saber, fazer e viver na cidade.", "The encyclopedia and guide to Brisbane: what to know, do and live in the city.")),
   P("guia", ("Brasileiros em Brisbane", "Brazilians in Brisbane"), None,
     ("Diretório para estudantes de intercâmbio e imigrantes em Brisbane.", "A directory for international students and migrants in Brisbane."), "wip"),
   P("guia", ("Brissy Op Shops", "Brissy Op Shops"), None,
@@ -272,12 +276,18 @@ PROJECTS = [
     ("Apps, gêneros, gravadoras e conceitos fundamentais da música.", "Apps, genres, record labels and music fundamentals."), None, [T["music"]]),
   P("out", ("Tipos de Rock", "Types of Rock"), "https://typesofrock.biblioverse.org",
     ("A teoria da evolução aplicada ao rock: 97 gêneros numa árvore interativa.", "The theory of evolution applied to rock: 97 genres on an interactive tree."), tags=[T["music"]]),
+  P("out", ("Música Brasileira", "Brazilian Music"), "https://brazilianmusic.biblioverse.org",
+    ("O catálogo da música brasileira: +160 gêneros, +2.500 artistas, +1.700 músicas e +350 álbuns.", "The catalogue of Brazilian music: 160+ genres, 2,500+ artists, 1,700+ songs and 350+ albums."), tags=[T["music"]]),
+  P("out", ("The Love Theory", "The Love Theory"), ("https://lovetheory.biblioverse.org/pt/", "https://lovetheory.biblioverse.org"),
+    ("Um mapa de como amamos: 18 propriedades do amor, testes a dois e sozinho e um glossário.", "A map of how we love: 18 properties of love, tests for couples and for yourself, and a glossary."), tags=[T["rel"]]),
+  P("out", ("Biblioteca de História", "History Library"), "https://biblioverse.org/history/",
+    ("Períodos, civilizações, eventos, história do Brasil, historiadores e museus.", "Periods, civilisations, events, Brazilian history, historians and museums.")),
   P("out", ("Biblioteca de True Crime", "True Crime Library"), "https://biblioverse.org/truecrime/",
     ("Crimes reais, acidentes e desastres, e como preveni-los e denunciá-los.", "Real crimes, accidents and disasters, and how to prevent and report them.")),
   P("out", ("Biblioteca de Premiações", "Awards Library"), "https://biblioverse.org/awards/",
     ("Os maiores prêmios do mundo e do Brasil, de cinema e música a ciência e esportes.", "The most important awards in the world and in Brazil, from film and music to science and sports.")),
-  P("out", ("My Music Taste", "My Music Taste"), "https://mymusictaste.biblioverse.org",
-    ("Meu gosto musical em forma de infográfico: fases, subgêneros de rock, playlists e discos que me mudaram.", "My taste in music as an infographic: eras, rock subgenres, playlists and the records that changed me."), None, [T["music"]]),
+  P("out", ("My Music Taste", "My Music Taste"), None,
+    ("Meu gosto musical em forma de infográfico: fases, subgêneros de rock, playlists e discos que me mudaram.", "My taste in music as an infographic: eras, rock subgenres, playlists and the records that changed me."), "wip", [T["music"]]),
   P("out", ("Biblioteca de Dados", "Data Library"), "https://biblioverse.org/data/",
     ("Fontes de dados, visualização e análise.", "Data sources, visualisation and analysis."), None, [T["data"]]),
   P("out", ("Biblioteca de Web3", "Web3 Library"), "https://biblioverse.org/web3/",
@@ -629,9 +639,10 @@ def render_card(p, lang):
     chips = "".join(f'<span class="tag">{e(t[k])}</span>' for t in p["tags"])
     if p["status"] == "wip": chips += f'<span class="tag wip">{e(u["wip"])}</span>'
     if p["status"] == "writing": chips += f'<span class="tag wip">{e(u["writing"])}</span>'
-    if p["url"]:
-        title = f'<a href="{e(p["url"])}" target="_blank" rel="noopener">{e(name)} <span class="arrow" aria-hidden="true">↗</span></a>'
-        url = f'<span class="url">{e(host(p["url"]))}</span>'
+    link = p["url"][k] if isinstance(p["url"], tuple) else p["url"]
+    if link:
+        title = f'<a href="{e(link)}" target="_blank" rel="noopener">{e(name)} <span class="arrow" aria-hidden="true">↗</span></a>'
+        url = f'<span class="url">{e(host(link).rstrip("/"))}</span>'
     else:
         title, url = e(name), ""
     cls = "card is-wip" if p["status"] else "card"
