@@ -130,6 +130,9 @@ CATEGORIES = [
   dict(id="out", color="--c-out",
        pt=("Outros", None, "Bibliotecas temáticas, música, blogs de estética e projetos que estão nascendo."),
        en=("Other", None, "Themed libraries, music, aesthetics blogs and a few projects still taking shape.")),
+  dict(id="dev", color="--c-dev", menu=False,
+       pt=("Em desenvolvimento", None, "Projetos prontos ou quase prontos que ainda não foram lançados."),
+       en=("In development", None, "Projects that are ready or nearly ready but haven't launched yet.")),
 ]
 
 # ------------------------------------------------------------------
@@ -172,6 +175,8 @@ PROJECTS = [
     ("Linha do tempo interativa com os marcos da história da IA.", "An interactive timeline of the big milestones in AI history.")),
   P("ia", ("Curated AI", "Curated AI"), "https://curatedai.biblioverse.org",
     ("Catálogo dos melhores projetos feitos com IA e curados por humanos.", "A catalogue of the best AI-assisted projects, curated by humans.")),
+  P("ia", ("Website Checkup", "Website Checkup"), "https://github.com/jvlioczar/website-checkup",
+    ("Agente para o Claude Code que audita sites antes e depois do lançamento, com um checklist de 97 itens e um relatório priorizado.", "A Claude Code agent that audits websites before and after launch, with a 97-item checklist and a prioritised report.")),
 
   # Intercâmbio e Idiomas
   P("inter", ("Brasileiros na Austrália", "Brazilians in Australia"), "https://brasileirosnaaustralia.biblioverse.org",
@@ -302,6 +307,10 @@ PROJECTS = [
     ("Nome secreto. Um app para deixar a rotina mais organizada.", "Secret name. An app to make everyday life more organised."), "wip", [T["prod"]]),
   P("out", ("Teoria Musical", "Music Theory"), None,
     ("Nome secreto. Teoria musical explicada de um jeito novo.", "Secret name. Music theory explained in a fresh way."), "wip", [T["music"]]),
+
+  # Em desenvolvimento
+  P("dev", ("Como Fazer Amigos", "How To Make Friends"), None,
+    ("Programa de treino para pessoas tímidas, ansiosas e introvertidas: doze sessões, 30 dias de pequenos exercícios e a pesquisa por trás de tudo.", "A training programme for shy, anxious and introverted people: twelve sessions, 30 days of small exercises and the research behind it all."), "wip"),
 ]
 
 # ------------------------------------------------------------------
@@ -313,7 +322,7 @@ CSS = r"""
   color-scheme:light;
   --bg:#F3F2F8; --surface:#FFFFFF; --ink:#16141F; --muted:#5E5B6E; --line:#E3E1EC;
   --c-design:#C74D0B; --c-ia:#5B3FD1; --c-inter:#0E855C; --c-pens:#DB2877; --c-cur:#996D00; --c-yellow:#FFC21F;
-  --c-hom:#8B3A62; --c-esp:#0D7A72; --c-guia:#1463F3; --c-out:#3E4460; --c-livro:#C62F3A;
+  --c-hom:#8B3A62; --c-esp:#0D7A72; --c-dev:#5E5B6E; --c-guia:#1463F3; --c-out:#3E4460; --c-livro:#C62F3A;
   --font-display:"Gabarito","Trebuchet MS",system-ui,sans-serif;
   --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r-lg:32px; --r-md:20px; --r-sm:999px;
@@ -669,7 +678,7 @@ def render_body(lang, links):
         f'<button type="button" data-f="{c["id"]}" aria-pressed="false" aria-controls="{c["id"]}" style="--dot:var({c["color"]})"'
         + (f' title="{e(c[lang][0])}"' if c[lang][1] else "")
         + f'><i aria-hidden="true"></i>{e(c[lang][1] or c[lang][0])}</button>'
-        for c in CATEGORIES)
+        for c in CATEGORIES if c.get("menu", True))
     secs = []
     for c in CATEGORIES:
         items = ordered(c["id"])
