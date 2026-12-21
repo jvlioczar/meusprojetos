@@ -15,7 +15,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://meusprojetos.biblioverse.org"
-LAST_UPDATED = date(2026, 12, 12)
+LAST_UPDATED = date(2026, 12, 21)
 
 # ------------------------------------------------------------------
 # TEXTOS DA INTERFACE
@@ -431,262 +431,450 @@ for _p in PROJECTS:
     assert _k in SKILLS, f"faltam habilidades para {_k}"
     _p["skills"] = SKILLS[_k]
 
+
+# ------------------------------------------------------------------
+# TEXTOS DO NOVO VISUAL (colagem / scrapbook)
+# ------------------------------------------------------------------
+UI["pt"].update({
+  "nav_projects": "Projetos", "nav_featured": "Destaques", "nav_contact": "Contato", "menu": "Menu", "close": "Fechar",
+  "tagline": "design, ideias e boas listas",
+  "lead": "Faço sites, bibliotecas, guias, testes e livros. Tudo recortado, colado e publicado à mão, de Brisbane para o mundo.",
+  "drag_hint": "pode arrastar os adesivos",
+  "cats_title": "Escolha uma pilha",
+  "cats_note": "cada folha é uma categoria",
+  "featured_title": "Os queridinhos",
+  "featured_note": "alguns favoritos da casa",
+  "projects_title": "Todos os projetos",
+  "projects_note": "recorte por tema, tipo ou habilidade",
+  "loading": "Recortando e colando",
+  "ticker": ["Inteligência Artificial", "Intercâmbio", "Pensamento Crítico", "Livros", "Curadoria", "Design", "Esportes", "Música", "Feito em Brisbane"],
+  "invite_note": "a porta está sempre aberta",
+  "visit": "Visitar",
+})
+UI["en"].update({
+  "nav_projects": "Projects", "nav_featured": "Favourites", "nav_contact": "Contact", "menu": "Menu", "close": "Close",
+  "tagline": "design, ideas and good lists",
+  "lead": "I make websites, libraries, guides, quizzes and books. All cut, pasted and published by hand, from Brisbane to the world.",
+  "drag_hint": "go on, drag the stickers",
+  "cats_title": "Pick a pile",
+  "cats_note": "every sheet is a category",
+  "featured_title": "The favourites",
+  "featured_note": "a few house favourites",
+  "projects_title": "All projects",
+  "projects_note": "cut them by topic, type or skill",
+  "loading": "Cutting and pasting",
+  "ticker": ["Artificial Intelligence", "Study Abroad", "Critical Thinking", "Books", "Curation", "Design", "Sport", "Music", "Made in Brisbane"],
+  "invite_note": "the door's always open",
+  "visit": "Visit",
+})
+
+# Destaques em polaroide: (categoria, nome em português). Troque à vontade.
+FEATURED = [
+  ("cur", "BiblioVerse"),
+  ("pens", "Guia de Argumentação Pelos Animais"),
+  ("inter", "Brisbane Vegan Guide"),
+  ("pens", "Sentience and Ethics (Senciência e Ética)"),
+  ("out", "Tipos de Rock"),
+  ("ia", "Timeline da IA"),
+]
+
+# Categorias com fundo escuro (texto claro)
+LIGHT_TEXT = {"ia", "esp", "out"}
+
+# ------------------------------------------------------------------
+# Bordas rasgadas: polígonos com serrilhado irregular (sempre iguais entre builds)
+# ------------------------------------------------------------------
+import random as _rnd
+def torn(edge="bottom", teeth=46, depth=2.2, seed=7):
+    r = _rnd.Random(seed)
+    pts = []
+    for i in range(teeth + 1):
+        x = round(100 * i / teeth, 2)
+        y = round(r.uniform(0, depth), 2)
+        pts.append((x, y))
+    if edge == "bottom":
+        poly = ["0% 0%", "100% 0%"] + [f"{x}% calc(100% - {y}vw)" for x, y in reversed(pts)]
+    else:
+        poly = [f"{x}% {y}vw" for x, y in pts] + ["100% 100%", "0% 100%"]
+    return "polygon(" + ",".join(poly) + ")"
+
+TORN_TOP = torn("top", seed=3)
+TORN_BOTTOM = torn("bottom", seed=11)
+TORN_SMALL = torn("bottom", teeth=24, depth=.9, seed=5)
+
 # ------------------------------------------------------------------
 # CSS
 # ------------------------------------------------------------------
 CSS = r"""
-/* Layout: light page, colored category tiles open each section, followed by a 5-column grid of compact rounded cards. */
+/* Visual: colagem em papel (papel quente, fita crepe, adesivos recortados), tipografia Satoshi + Instrument Serif. */
 :root{
   color-scheme:light;
-  --bg:#F3F2F8; --surface:#FFFFFF; --ink:#16141F; --muted:#5E5B6E; --line:#E3E1EC;
-  --c-design:#C74D0B; --c-ia:#5B3FD1; --c-inter:#0E855C; --c-pens:#DB2877; --c-cur:#996D00; --c-yellow:#FFC21F;
-  --c-hom:#8B3A62; --c-esp:#0D7A72; --c-dev:#5E5B6E; --c-guia:#1463F3; --c-out:#3E4460; --c-livro:#C62F3A;
-  --font-display:"Gabarito","Trebuchet MS",system-ui,sans-serif;
-  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r-lg:32px; --r-md:20px; --r-sm:999px;
+  --paper:#F1EFE8; --sheet:#FFFDF8; --ink:#141414; --muted:#55524B; --line:#D8D3C6;
+  --cobalt:#2F3DFF; --tomato:#FF5317; --yellow:#FFE14A; --kraft:#D9C3A0; --tape:rgba(217,195,160,.82);
+  --c-design:#FF5317; --c-ia:#2F3DFF; --c-inter:#35C17E; --c-pens:#FF8CC2; --c-livro:#D9C3A0; --c-cur:#FFE14A;
+  --c-guia:#86CDF7; --c-hom:#C7B5F5; --c-esp:#0B7A63; --c-out:#141414; --c-dev:#BDB6A6; --c-yellow:#FFE14A;
+  --font-display:"Satoshi","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-body:"Satoshi","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --shadow:0 1px 0 rgba(20,20,20,.06),0 10px 24px -12px rgba(20,20,20,.35);
+  --r:6px; --pill:999px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 img{max-width:100%}
 body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--font-body); font-size:16px; line-height:1.55;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
-  padding-block:0 48px;
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.55; font-weight:500;
+  overflow-x:hidden;
+  background-image:radial-gradient(rgba(20,20,20,.045) 1px,transparent 1px);
+  background-size:22px 22px;
 }
 a{color:inherit}
-:focus-visible{outline:3px solid var(--c-ia); outline-offset:3px; border-radius:12px}
-.sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
-.skip{position:absolute; left:16px; top:-60px; z-index:20; background:var(--ink); color:var(--surface); padding:10px 16px; border-radius:var(--r-sm); font-weight:700; text-decoration:none}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:60;background:var(--ink);color:var(--sheet);padding:10px 16px;border-radius:var(--pill);font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
-.wrap{max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:20px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+em,.serif{font-family:var(--font-serif);font-style:italic;font-weight:400}
 
-/* Top bar */
-.topbar{display:flex; justify-content:flex-end; padding-top:16px}
-.lang{display:flex; padding:4px; gap:2px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm)}
-.lang a{font:700 13px/1 var(--font-body); letter-spacing:.06em; text-decoration:none; padding:8px 12px; border-radius:var(--r-sm); color:var(--muted)}
-.lang a[aria-current="true"]{background:var(--ink); color:var(--surface)}
+/* Fita crepe reutilizável */
+.tape{position:absolute;width:86px;height:24px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.08);
+  clip-path:polygon(3% 0,97% 4%,100% 30%,96% 52%,100% 78%,95% 100%,4% 96%,0 70%,4% 48%,0 22%);z-index:2;pointer-events:none}
+
+/* Carregamento: adesivos empilham ao lado do contador e a folha rasga para cima */
+.loader{display:none}
+html.is-loading{overflow:hidden}
+html.is-loading .loader{display:grid}
+.loader{position:fixed;inset:0;z-index:100;background:var(--paper);place-items:center;clip-path:__TORN_BOTTOM__;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.loader.out{transform:translateY(-110%)}
+.loader-pile{position:relative;width:180px;height:150px}
+.loader-pile span{position:absolute;left:50%;top:50%;padding:8px 14px;border-radius:var(--pill);font:800 14px/1 var(--font-display);border:2px solid var(--ink);
+  box-shadow:0 0 0 4px var(--sheet),var(--shadow);opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(var(--r));animation:stick .38s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--d)}
+@keyframes stick{to{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
+.loader-count{font:900 clamp(56px,10vw,110px)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-align:center}
+.loader-count small{display:block;font:400 22px/1.2 var(--font-serif);font-style:italic;letter-spacing:0;margin-top:6px;color:var(--muted)}
+.loader-inner{display:flex;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;justify-content:center;padding:24px}
+
+/* Navegação fixa */
+.nav{position:sticky;top:0;z-index:40;padding:12px 0;transition:background .25s,box-shadow .25s}
+.nav.scrolled{background:rgba(241,239,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:900 20px/1 var(--font-display);letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.logo img{display:block;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--yellow);border:2px solid var(--ink);box-shadow:0 0 0 3px var(--sheet)}
+.logo{gap:10px}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.nav-links a.lnk{text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:var(--pill)}
+.nav-links a.lnk:hover{background:var(--yellow)}
+.lang{display:flex;padding:3px;gap:2px;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--pill)}
+.lang a{font:800 12px/1 var(--font-body);letter-spacing:.06em;text-decoration:none;padding:7px 11px;border-radius:var(--pill);color:var(--muted)}
+.lang a[aria-current="true"]{background:var(--ink);color:var(--sheet)}
 .lang a:not([aria-current="true"]):hover{color:var(--ink)}
+.menu-btn{display:none;font:800 14px/1 var(--font-body);background:var(--ink);color:var(--sheet);border:0;border-radius:var(--pill);padding:11px 16px;cursor:pointer}
+@media (max-width:760px){
+  .menu-btn{display:inline-block}
+  .nav-links{position:fixed;inset:0;z-index:50;background:var(--cobalt);color:#fff;flex-direction:column;justify-content:center;gap:14px;
+    transform:translateY(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1);clip-path:__TORN_BOTTOM__;padding-bottom:4vw}
+  .nav-links.open{transform:none}
+  .nav-links a.lnk{font:900 clamp(34px,10vw,56px)/1.1 var(--font-display);letter-spacing:-.03em}
+  .nav-links a.lnk:hover{background:none;color:var(--yellow)}
+  .nav-links .lang{margin-top:18px}
+  .nav-links .close-menu{display:inline-block;position:absolute;top:18px;right:20px;background:var(--sheet);color:var(--ink)}
+}
+.close-menu{display:none}
 
 /* Hero */
-.hero{display:grid; grid-template-columns:1.7fr 1fr; gap:16px}
-.hero-main{
-  background:var(--surface); border:1.5px solid var(--line);
-  border-radius:var(--r-lg); padding:40px clamp(24px,4vw,48px) 0;
-  display:grid; grid-template-columns:minmax(0,1fr) 260px; column-gap:24px;
-  position:relative; overflow:hidden; min-width:0;
-}
-.intro{display:flex; flex-direction:column; gap:12px; padding-bottom:40px; min-width:0; container-type:inline-size}
-.hello{font-weight:600; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0}
-.hero h1{font-family:var(--font-display); font-weight:900; font-size:28px; font-size:clamp(22px,6.2cqi,42px); line-height:1.05; margin:0; letter-spacing:-.02em; white-space:nowrap}
-.caret{display:inline-block; width:.08em; height:.85em; background:var(--ink); margin-left:.04em; vertical-align:-.05em; animation:blink 1s steps(1) infinite}
+.hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hello{display:inline-block;margin:0 0 18px -6px;background:rgba(255,225,74,.92);padding:9px 26px 8px;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg);clip-path:polygon(2% 0,98% 6%,100% 28%,97% 50%,100% 74%,97% 100%,3% 94%,0 72%,3% 50%,0 26%);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);filter:drop-shadow(0 2px 2px rgba(20,20,20,.15))}
+.hero h1{margin:0;font:900 clamp(44px,8.4vw,112px)/.9 var(--font-display);letter-spacing:-.045em;container-type:inline-size}
+.hero h1 .strip{display:inline-block;background:var(--sheet);padding:.06em .14em .1em;box-shadow:var(--shadow);transform:rotate(-1.2deg);white-space:nowrap;clip-path:polygon(0 4%,8% 0,30% 3%,55% 0,78% 4%,100% 1%,99% 52%,100% 97%,70% 100%,44% 96%,20% 100%,0 97%,1% 50%)}
+.hero h1 .strip + .strip{transform:rotate(1.4deg);margin-top:.08em;margin-left:.4em}
+.cut{display:inline-block;opacity:0;transform:translateY(.25em) rotate(4deg)}
+.ready .cut{animation:cutin .5s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(var(--i) * 45ms + 120ms)}
+@keyframes cutin{to{opacity:1;transform:none}}
+.caret{display:inline-block;width:.07em;height:.78em;background:var(--tomato);margin-left:.03em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
 .caret.done{animation:blink3 .8s linear 3 forwards}
 @keyframes blink{50%{opacity:0}}
 @keyframes blink3{0%,49%{opacity:1}50%,100%{opacity:0}}
-.bio{margin:0; max-width:46ch; font-size:17px; color:var(--muted)}
-.socials{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; padding:0; list-style:none}
-.socials a{display:inline-block; text-decoration:none; font-weight:600; font-size:14px; padding:8px 16px; border-radius:var(--r-sm); border:1.5px solid var(--ink); background:var(--surface)}
-.socials a:hover{background:var(--ink); color:var(--surface)}
-.me{position:relative; align-self:end; height:290px; margin:0}
-.me img{position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:220px; height:auto; display:block}
-.stats{list-style:none; margin:0; padding:0}
-.stat{position:absolute; z-index:1; color:#fff; padding:8px 14px; border-radius:16px; font:600 13px/1.2 var(--font-body); box-shadow:0 6px 16px rgba(22,20,31,.18)}
-.stat b{display:block; font:900 24px/1 var(--font-display); font-variant-numeric:tabular-nums}
-.stat-1{background:var(--c-design); top:8px; left:0; transform:rotate(-6deg)}
-.stat-2{background:var(--c-ia); top:96px; right:0; transform:rotate(5deg)}
-.stat-3{background:var(--c-inter); bottom:36px; left:0; transform:rotate(-3deg)}
+.tagline{font:400 clamp(26px,3.4vw,42px)/1.05 var(--font-serif);font-style:italic;margin:22px 0 14px;color:var(--ink)}
+.tagline mark{background:linear-gradient(transparent 55%,var(--yellow) 55%,var(--yellow) 92%,transparent 92%);color:inherit;padding:0 .08em}
+.bio{margin:0;max-width:52ch;font-size:17px;color:var(--muted)}
+.lead{margin:10px 0 0;max-width:52ch;font-size:17px;color:var(--ink);font-weight:600}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.socials a{display:inline-block;text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:var(--pill);border:2px solid var(--ink);background:var(--sheet);transition:transform .2s,background .2s,color .2s;box-shadow:3px 3px 0 var(--ink)}
+.socials a:hover{background:var(--ink);color:var(--sheet);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tomato)}
+.collage{position:relative;aspect-ratio:1/1.08;max-width:460px;width:100%;justify-self:center}
+.collage .board{position:absolute;inset:6% 8% 4% 6%;background:var(--kraft);transform:rotate(3deg);box-shadow:var(--shadow);clip-path:polygon(1% 2%,99% 0,100% 98%,0 100%)}
+.collage .board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px)}
+.me{position:absolute;left:50%;bottom:4%;width:72%;transform:translateX(-50%);margin:0;filter:drop-shadow(0 0 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 14px 18px rgba(20,20,20,.28))}
+.me img{display:block;width:100%;height:auto}
+.collage .tape.t1{top:3%;left:16%;transform:rotate(-14deg)}
+.collage .tape.t2{bottom:8%;right:4%;transform:rotate(22deg)}
+.stats{list-style:none;margin:0;padding:0}
+.stat{position:absolute;z-index:3;padding:10px 16px 11px;border-radius:14px;font:700 13px/1.15 var(--font-body);border:2px solid var(--ink);
+  box-shadow:0 0 0 5px var(--sheet),0 12px 20px -8px rgba(20,20,20,.45);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .2s}
+.stat.dragging{cursor:grabbing;box-shadow:0 0 0 5px var(--sheet),0 24px 30px -10px rgba(20,20,20,.5)}
+.stat b{display:block;font:900 30px/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat-1{background:var(--tomato);top:4%;right:0;rotate:8deg}
+.stat-2{background:var(--yellow);top:44%;left:-6%;rotate:-7deg;border-radius:50%;width:116px;height:116px;display:grid;place-content:center;text-align:center}
+.stat-3{background:var(--c-pens);bottom:2%;right:-2%;rotate:-4deg}
+.drag-hint{position:absolute;left:-2%;bottom:-6%;font:400 20px/1 var(--font-serif);font-style:italic;color:var(--muted);transform:rotate(-4deg)}
+.drag-hint::before{content:"↖ "}
 
-.hero-tiles{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0; padding:0; list-style:none}
-.tile{
-  height:100%; border-radius:var(--r-md); padding:18px; color:#fff;
-  display:flex; flex-direction:column; justify-content:space-between; gap:12px;
-  min-height:120px; text-decoration:none;
-  font-family:var(--font-display); font-weight:800; font-size:20px; line-height:1.05;
-  transition:transform .2s ease;
-}
-.tile:hover{transform:translateY(-3px)}
-.tile small{font-family:var(--font-body); font-weight:600; font-size:13px}
-.tile.dark-text{color:var(--ink)}
+/* Fita em movimento */
+.ticker{position:relative;z-index:4;margin:0 -2vw;background:var(--yellow);border-block:2px solid var(--ink);transform:rotate(-1.6deg);overflow:hidden;box-shadow:var(--shadow)}
+.ticker.alt{background:var(--tape);transform:rotate(1.2deg);margin-top:-2px;z-index:3}
+.ticker-track{display:flex;width:max-content}
+.ticker-track span{display:inline-flex;align-items:center;gap:22px;padding:14px 11px;font:900 clamp(18px,2.4vw,28px)/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase}
+.ticker-track span::after{content:"✂";font-weight:400;font-size:.8em}
+.ticker.alt .ticker-track span{font:400 clamp(20px,2.6vw,30px)/1 var(--font-serif);font-style:italic;text-transform:none}
+.ticker.alt .ticker-track span::after{content:"✶"}
 
-/* Filter */
-.filter{
-  position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
-  background:color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  margin-inline:-8px; padding:6px 8px;
-  display:flex; flex-wrap:wrap; gap:6px;
-}
-body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
-.filter button{
-  flex:none; font:600 14px var(--font-body); color:var(--ink);
-  background:var(--surface); border:1.5px solid var(--line);
-  padding:8px 14px; border-radius:var(--r-sm); cursor:pointer;
-  display:flex; align-items:center; gap:7px;
-}
-.filter button i{width:9px; height:9px; border-radius:50%; background:var(--dot,var(--ink))}
-.filter button[aria-pressed="true"]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
-@media (max-width:699px){
-  .filter{
-    flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; padding-right:32px;
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
-            mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
-  }
-  .filter::-webkit-scrollbar{display:none}
-}
-.tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:-8px}
-.search{flex:1 1 280px; position:relative}
-.search::before{content:""; position:absolute; left:16px; top:50%; width:13px; height:13px; margin-top:-8px; border:2px solid var(--muted); border-radius:50%; pointer-events:none}
-.search::after{content:""; position:absolute; left:29px; top:50%; width:7px; height:2px; margin-top:5px; background:var(--muted); transform:rotate(45deg); pointer-events:none}
-.search input{width:100%; font:500 15px var(--font-body); color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm); padding:11px 16px 11px 44px}
-.search input::placeholder{color:var(--muted)}
-.search input:focus{outline:3px solid var(--c-ia); outline-offset:2px; border-color:var(--ink)}
-.kinds{display:flex; flex-wrap:wrap; gap:2px; padding:4px; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-sm)}
-.kinds button{font:600 14px var(--font-body); color:var(--muted); background:none; border:0; padding:8px 14px; border-radius:var(--r-sm); cursor:pointer}
-.kinds button:hover{color:var(--ink)}
-.kinds button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
-@media (max-width:640px){ .kinds{flex:1 1 100%} .kinds button{flex:1; padding:8px 6px; font-size:13px} }
-.skills{position:relative; z-index:1; margin-top:2px}
-.skills summary{list-style:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer; font:700 12px/1 var(--font-body); color:var(--muted); padding:6px 10px 6px 8px; border-radius:var(--r-sm); background:var(--bg)}
-.skills summary::-webkit-details-marker{display:none}
-.skills summary::before{content:""; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); transition:transform .2s ease}
-.skills[open] summary::before{transform:rotate(45deg) translate(-1px,-1px)}
-.skills summary:hover{color:var(--ink)}
-.skills summary .n{font-variant-numeric:tabular-nums; background:var(--surface); border-radius:var(--r-sm); padding:2px 6px}
-.skills ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:4px}
-.skills button{font:600 11.5px/1.2 var(--font-body); color:var(--muted); background:var(--bg); border:0; border-radius:var(--r-sm); padding:4px 8px; cursor:pointer}
-.skills button:hover{background:color-mix(in srgb, var(--c) 16%, var(--surface)); color:var(--ink)}
+/* Títulos de bloco */
+.block{padding:clamp(56px,8vw,110px) 0 0}
+.block-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.block-head h2{margin:0;font:900 clamp(36px,6vw,76px)/.92 var(--font-display);letter-spacing:-.045em}
+.block-head h2 em{color:var(--tomato)}
+.note{font:400 22px/1.1 var(--font-serif);font-style:italic;color:var(--muted);transform:rotate(-2deg);display:inline-block}
+.note::before{content:"→ "}
 
-.empty{margin:0; padding:40px 20px; text-align:center; color:var(--muted); background:var(--surface); border:1.5px dashed var(--line); border-radius:var(--r-lg)}
+/* Pilhas de folhas (atalhos de categoria) */
+.sheets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}
+.sheet-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:168px;padding:22px 20px 18px;text-decoration:none;
+  background:var(--bg);color:var(--fg);box-shadow:var(--shadow);transform:rotate(var(--rot));transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
+.sheets li{position:relative;isolation:isolate}
+.sheets li::before,.sheets li::after{content:"";position:absolute;inset:0;background:var(--sheet);z-index:-1;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,1.3,.4,1);transform:rotate(-3deg) translate(4px,5px)}
+.sheets li::after{background:var(--kraft);transform:rotate(4deg) translate(-3px,7px)}
+.sheets li:nth-child(even)::before{transform:rotate(3.5deg) translate(-4px,5px)}
+.sheets li:nth-child(even)::after{transform:rotate(-2.5deg) translate(5px,8px)}
+.sheets li:hover::before{transform:rotate(-7deg) translate(12px,8px)}
+.sheets li:hover::after{transform:rotate(8deg) translate(-12px,10px)}
+.sheet-tile:hover{transform:rotate(0) translateY(-6px)}
+.sheet-tile b{font:900 26px/.98 var(--font-display);letter-spacing:-.03em}
+.sheet-tile small{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.sheet-tile small span{font:400 22px/1 var(--font-serif);font-style:italic}
+.sheet-tile .tape{top:-11px;left:50%;margin-left:-43px;transform:rotate(calc(var(--rot) * -2))}
 
-/* Sections */
-#projetos{display:flex; flex-direction:column; gap:36px}
-.section{display:flex; flex-direction:column; gap:20px; scroll-margin-top:var(--filter-h,72px)}
-.sec-head{
-  background:var(--c); color:#fff; border-radius:var(--r-lg);
-  padding:22px clamp(22px,3.5vw,36px); min-height:112px;
-  display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;
-}
-.sec-head.dark-text{color:var(--ink)}
-.sec-head > div{min-width:0}
-.sec-head h2{font-family:var(--font-display); font-weight:900; margin:0; font-size:clamp(30px,4.6vw,52px); line-height:1; letter-spacing:-.015em; text-wrap:balance}
-.sec-head p{margin:8px 0 0; max-width:52ch; font-size:16px}
-.count{font-weight:700; font-size:14px; background:rgba(255,255,255,.22); padding:8px 14px; border-radius:var(--r-sm); font-variant-numeric:tabular-nums}
-.sec-head.dark-text .count{background:rgba(22,20,31,.1)}
+/* Polaroides */
+.polaroids{list-style:none;margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 28px}
+.polaroid{position:relative;display:block;background:var(--sheet);padding:12px 12px 16px;text-decoration:none;box-shadow:var(--shadow);transform:rotate(var(--rot));transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
+.polaroid .photo{aspect-ratio:1/.9;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:space-between;padding:16px;overflow:hidden;position:relative}
+.polaroid .photo b{font:900 clamp(22px,2.2vw,28px)/.98 var(--font-display);letter-spacing:-.04em;position:relative;z-index:1}
+.polaroid .photo i{font:400 17px/1.25 var(--font-serif);font-style:italic;position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px}
+.polaroid .photo::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-22%;bottom:-30%;background:rgba(255,255,255,.22);box-shadow:-40px -40px 0 -10px rgba(20,20,20,.06)}
+.polaroid .cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 4px 0;font:400 19px/1.1 var(--font-serif);font-style:italic}
+.polaroid .cap span{font:700 12px/1 var(--font-body);font-style:normal;letter-spacing:.04em;color:var(--muted)}
+.polaroid .tape{top:-12px;left:50%;margin-left:-43px;transform:rotate(calc(var(--rot) * -3))}
+.throw{opacity:0;transform:translate(var(--tx,0),60px) rotate(calc(var(--rot) * 4)) scale(.9)}
+.throw.in{opacity:1;transform:rotate(var(--rot));transition:opacity .5s,transform .7s cubic-bezier(.2,1.25,.4,1);transition-delay:calc(var(--i) * 80ms)}
+.throw.in:hover{transform:rotate(0) scale(1.04);transition-delay:0s}
 
-.grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin:0; padding:0; list-style:none}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:880px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.grid{grid-template-columns:1fr}}
-.grid > li{display:flex; min-width:0}
-.card{
-  flex:1; background:var(--surface); border-radius:var(--r-md);
-  padding:18px; display:flex; flex-direction:column; gap:8px;
-  border:1.5px solid var(--line); min-width:0; position:relative;
-  transition:transform .2s ease, border-color .2s ease;
-}
-.card:hover{transform:translateY(-3px); border-color:var(--c)}
-.tags{display:flex; flex-wrap:wrap; gap:6px}
-.tag{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 9px; border-radius:var(--r-sm); background:color-mix(in srgb, var(--c) 14%, var(--surface)); color:var(--ink)}
-.tag.wip{background:transparent; border:1.5px dashed var(--muted); color:var(--muted); padding:3px 8px}
-.card h3{margin:0; font-family:var(--font-display); font-weight:800; font-size:19px; line-height:1.15; overflow-wrap:anywhere}
+/* Ferramentas: busca, tipos e categorias */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 320px;position:relative}
+.search::before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-52%);font-size:22px;font-weight:700;pointer-events:none}
+.search input{width:100%;font:600 16px/1.2 var(--font-body);color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:var(--pill);padding:14px 18px 14px 46px;box-shadow:3px 3px 0 var(--ink);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#8A857A}
+.search input:focus{outline:none;box-shadow:3px 3px 0 var(--cobalt);border-color:var(--cobalt)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--pill)}
+.kinds button,.filter button{font:800 14px/1 var(--font-body);color:var(--ink);background:transparent;border:0;border-radius:var(--pill);padding:10px 14px;cursor:pointer}
+.kinds button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.filter{position:sticky;top:var(--nav-h,64px);z-index:30;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 12px;margin:0 -2px 8px;background:linear-gradient(var(--paper) 78%,transparent)}
+.filter::-webkit-scrollbar{display:none}
+.filter button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--sheet);border:2px solid var(--ink);transition:transform .2s}
+.filter button i{width:12px;height:12px;border-radius:50%;background:var(--dot);border:1.5px solid var(--ink)}
+.filter button:hover{transform:rotate(-2deg)}
+.filter button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+
+/* Seções de projetos */
+.section{margin-top:clamp(36px,5vw,64px);scroll-margin-top:calc(var(--nav-h,64px) + var(--filter-h,64px))}
+.sec-head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;background:var(--c);color:var(--fg,var(--ink));
+  padding:26px clamp(20px,3vw,34px) calc(26px + 1.2vw);margin-bottom:28px;clip-path:__TORN_BOTTOM__;transform:rotate(-.6deg)}
+.sec-head h2{margin:0 0 6px;font:900 clamp(30px,4.4vw,54px)/.95 var(--font-display);letter-spacing:-.04em}
+.sec-head p{margin:0;max-width:58ch;font-weight:600;opacity:.92}
+.count{font:400 26px/1 var(--font-serif);font-style:italic;white-space:nowrap}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:26px 20px}
+.grid > li{display:flex}
+.card{position:relative;flex:1;display:flex;flex-direction:column;gap:8px;background:var(--sheet);padding:22px 18px 16px;box-shadow:var(--shadow);
+  transform:rotate(var(--rot,0deg));transition:transform .3s cubic-bezier(.2,1.3,.4,1),box-shadow .3s}
+.grid > li:nth-child(4n+1) .card{--rot:-1deg}
+.grid > li:nth-child(4n+2) .card{--rot:.8deg}
+.grid > li:nth-child(4n+3) .card{--rot:-.4deg}
+.grid > li:nth-child(4n) .card{--rot:1.2deg}
+.card::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:var(--tape);
+  clip-path:polygon(3% 0,97% 4%,100% 30%,96% 52%,100% 78%,95% 100%,4% 96%,0 70%,4% 48%,0 22%);transform:rotate(calc(var(--rot,0deg) * -4))}
+.grid > li:nth-child(3n+2) .card::before{left:18%;transform:rotate(-8deg)}
+.grid > li:nth-child(3n) .card::before{left:78%;transform:rotate(9deg)}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c)}
+.card:hover{transform:rotate(0) translateY(-5px);box-shadow:0 1px 0 rgba(20,20,20,.06),0 22px 34px -14px rgba(20,20,20,.4)}
+.card h3{margin:0;font:900 20px/1.08 var(--font-display);letter-spacing:-.025em}
 .card h3 a{text-decoration:none}
-.card h3 a::after{content:""; position:absolute; inset:0; border-radius:var(--r-md)}
-.card h3 a:focus-visible{outline:none}
-.card:has(a:focus-visible){outline:3px solid var(--c-ia); outline-offset:3px}
-.card h3 .arrow{display:inline-block; transition:transform .2s ease; color:var(--c)}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.card h3 .arrow{display:inline-block;color:var(--tomato);transition:transform .2s}
 .card:hover h3 .arrow{transform:translate(3px,-3px)}
-.card p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.5}
-.card .url{margin-top:auto; padding-top:4px; font-size:12.5px; font-weight:600; color:var(--muted); overflow-wrap:anywhere}
-.card.is-wip{background:transparent; border-style:dashed}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.card .url{margin-top:auto;padding-top:6px;font:400 16px/1.2 var(--font-serif);font-style:italic;color:var(--ink);overflow-wrap:anywhere}
+.card.is-wip{background:transparent;box-shadow:none;border:2px dashed #9A9486}
+.card.is-wip::before{background:rgba(217,195,160,.5)}
+.card.is-wip::after{display:none}
+.skills{position:relative;z-index:1;font-size:13px}
+.skills summary{cursor:pointer;font-weight:800;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.skills summary::-webkit-details-marker{display:none}
+.skills summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%;font-size:13px;line-height:1}
+.skills[open] summary::before{content:"−"}
+.skills .n{font:400 15px/1 var(--font-serif);font-style:italic;color:var(--muted)}
+.skills ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills button{font:700 12px/1 var(--font-body);color:var(--ink);background:var(--yellow);border:1.5px solid var(--ink);border-radius:var(--pill);padding:6px 10px;cursor:pointer}
+.skills li:nth-child(even) button{background:var(--sheet)}
+.skills button:hover{background:var(--ink);color:var(--sheet)}
+.empty{text-align:center;font:400 28px/1.2 var(--font-serif);font-style:italic;color:var(--muted);padding:48px 0}
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,1,.3,1)}
 
-/* Invite + footer */
-.invite{
-  margin-top:28px; background:var(--c-yellow); color:var(--ink); border-radius:var(--r-lg);
-  padding:32px clamp(22px,4vw,48px); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 32px; align-items:end;
-}
-.invite h2{margin:0 0 8px; font:900 clamp(30px,4.4vw,48px)/1 var(--font-display); letter-spacing:-.015em}
-.invite p{margin:0; max-width:58ch; font-size:17px}
-.invite-actions{display:flex; flex-wrap:wrap; gap:10px}
-.btn{display:inline-block; text-decoration:none; font-weight:700; font-size:15px; padding:12px 20px; border-radius:var(--r-sm); border:2px solid var(--ink)}
-.btn-dark{background:var(--ink); color:#fff}
-.btn-dark:hover{background:transparent; color:var(--ink)}
-.btn-line{background:transparent}
-.btn-line:hover{background:var(--ink); color:#fff}
-footer{border-top:1.5px solid var(--line); padding-top:20px; margin-top:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:14px}
+/* Convite: a folha rasga e mostra o azul */
+.invite{position:relative;margin-top:clamp(80px,10vw,140px);background:var(--cobalt);color:#fff;padding:calc(56px + 2.2vw) 0 clamp(56px,7vw,90px);clip-path:__TORN_TOP__}
+.invite .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.invite h2{margin:0 0 14px;font:900 clamp(40px,7vw,96px)/.9 var(--font-display);letter-spacing:-.045em}
+.invite h2 em{color:var(--yellow)}
+.invite p{margin:0;max-width:56ch;font-size:18px;opacity:.92}
+.invite .note{color:#fff;opacity:.85;margin-bottom:12px}
+.invite-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.btn{display:inline-block;text-decoration:none;font:800 16px/1 var(--font-body);padding:16px 24px;border-radius:var(--pill);border:2px solid var(--ink);transition:transform .2s,box-shadow .2s}
+.btn-dark{background:var(--ink);color:var(--sheet);box-shadow:4px 4px 0 var(--tomato)}
+.btn-line{background:var(--sheet);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.invite .btn-dark{background:var(--yellow);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.invite .btn-line{background:transparent;color:#fff;border-color:#fff;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.btn:hover{transform:translate(-2px,-2px)}
+.invite .sticker{position:absolute;right:6%;top:18%;width:120px;height:120px;border-radius:50%;background:var(--tomato);color:var(--ink);display:grid;place-content:center;text-align:center;
+  font:900 15px/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.02em;border:2px solid var(--ink);box-shadow:0 0 0 5px var(--sheet);transform:rotate(12deg);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(372deg)}}
 
-@media (max-width:1060px){
-  .hero{grid-template-columns:1fr}
-  .hero-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+footer{background:var(--ink);color:#D8D3C6;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+/* Páginas simples (privacidade, 404) */
+.legal main{padding:32px 0 64px}
+.legal article{background:var(--sheet);max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px);box-shadow:var(--shadow);position:relative;transform:rotate(-.4deg)}
+.legal h1{font:900 clamp(34px,5vw,56px)/.95 var(--font-display);letter-spacing:-.04em;margin:0 0 12px}
+.legal h2{font:900 24px/1.1 var(--font-display);letter-spacing:-.02em;margin:32px 0 8px}
+.legal code{background:var(--yellow);padding:1px 6px}
+.legal .tape{top:-12px;left:50%;margin-left:-43px;transform:rotate(-3deg)}
+.legal .topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .collage{max-width:380px;margin-top:8px}
+  .invite .wrap{grid-template-columns:1fr}
+  .invite .sticker{display:none}
 }
-@media (max-width:760px){ .invite{grid-template-columns:1fr} }
-@media (max-width:680px){
-  .hero-main{grid-template-columns:1fr; padding-top:28px}
-  .intro{padding-bottom:8px}
-  .me{width:100%; max-width:300px; justify-self:center; height:270px}
-  .hero-tiles{grid-template-columns:1fr 1fr; gap:12px}
-  .tile{min-height:96px; font-size:18px}
-  .sec-head{padding:20px; min-height:0; border-radius:24px}
-  .sec-head p{font-size:15px}
-  .invite{border-radius:24px; padding:24px 20px}
-}
-@media (max-width:420px){
-  .stat{padding:6px 10px; font-size:12px}
-  .stat b{font-size:20px}
-  .me{height:250px}
-  .me img{width:200px}
-}
-footer a{color:inherit}
-.legal{max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:20px; padding-top:24px}
-.legal article{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-lg); padding:clamp(24px,4vw,44px)}
-.legal h1{font:900 clamp(32px,5vw,48px)/1.05 var(--font-display); margin:0 0 8px; letter-spacing:-.015em}
-.legal h2{font:800 21px/1.2 var(--font-display); margin:28px 0 8px}
-.legal p,.legal li{color:var(--muted)}
-.legal a{color:var(--ink); font-weight:600}
-@media print{
-  @page{margin:14mm}
-  body{background:#fff; padding:0; font-size:11pt}
-  body::before,.skip,.topbar,.filter,.kinds,.search,.hero-tiles,.invite-actions,.caret,.stats{display:none!important}
-  .hero{display:block}
-  .hero-main{display:block; border:0; padding:0}
-  .me{display:none}
-  .section[hidden]{display:flex!important}
-  .sec-head{min-height:0; padding:10px 14px; border-radius:10px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
-  .card{break-inside:avoid; padding:10px; border-radius:10px; transform:none!important}
-  .card p{font-size:9.5pt}
-  .card h3 a::after{content:none}
-  .invite{background:none; border:1.5px solid #000; padding:16px; margin-top:12px}
-  a{text-decoration:none}
+@media (max-width:520px){
+  .grid,.polaroids{grid-template-columns:1fr}
+  .polaroid .photo{aspect-ratio:auto;min-height:190px}
+  .sheets{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .sheet-tile{min-height:132px;padding:18px 14px 14px}
+  .sheet-tile b{font-size:20px}
+  .stat-2{width:96px;height:96px}
+  .stat b{font-size:24px}
+  .kinds{width:100%;justify-content:space-between}
+  .kinds button{padding:10px 10px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-  .caret{animation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cut,.reveal,.throw{opacity:1!important;transform:none!important}
+  .throw{transform:rotate(var(--rot))!important}
 }
-""".strip()
+""".replace("__TORN_BOTTOM__", TORN_BOTTOM).replace("__TORN_TOP__", TORN_TOP)
+
 import re as _re
 def _min_css(c):
     c = _re.sub(r"/\*.*?\*/", "", c, flags=_re.S)
     c = _re.sub(r"\s+", " ", c)
-    c = _re.sub(r"\s*([{};,>])\s*", r"\1", c)
+    c = _re.sub(r"\s*([{};>])\s*", r"\1", c)
     return c.replace(";}", "}").strip()
 CSS = _min_css(CSS)
 
+# Decide antes da pintura se mostra a tela de carregamento (só na primeira visita da sessão)
+LOADER_HEAD = ("<script>(function(){try{var d=document.documentElement;"
+  "if(/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent))return;"
+  "if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+  "if(sessionStorage.getItem('jcp-seen'))return;sessionStorage.setItem('jcp-seen','1');"
+  "d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},4000);"
+  "}catch(e){}})();</script>")
+
 # ------------------------------------------------------------------
-# JS (filtros, atalhos, animação do nome, escolha de idioma)
+# JS
 # ------------------------------------------------------------------
 JS = r"""
 (function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.getElementById("nav");
   var filter = document.getElementById("filter");
   var sections = document.getElementById("projetos");
+  var el = document.getElementById("name"), caret = document.getElementById("caret");
 
-  function setFilterH(){ document.documentElement.style.setProperty("--filter-h", (filter.offsetHeight + 12) + "px"); }
-  setFilterH();
-  window.addEventListener("resize", setFilterH);
+  // Alturas fixas para o filtro e para as âncoras
+  function setH(){
+    root.style.setProperty("--nav-h", nav.offsetHeight + "px");
+    root.style.setProperty("--filter-h", (filter.offsetHeight + 12) + "px");
+  }
+  setH(); window.addEventListener("resize", setH);
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 10); }
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
 
+  // Menu no celular
+  var links = document.getElementById("nav-links"), mb = document.getElementById("menu-btn");
+  function menu(open){ links.classList.toggle("open", open); mb.setAttribute("aria-expanded", open ? "true" : "false"); root.style.overflow = open ? "hidden" : ""; }
+  mb.addEventListener("click", function(){ menu(true); });
+  links.addEventListener("click", function(e){ if(e.target.closest("a.lnk, .close-menu")) menu(false); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && links.classList.contains("open")){ menu(false); mb.focus(); } });
+
+  // Tela de carregamento: adesivos + contador, depois a folha rasga para cima
+  var loader = document.getElementById("loader");
+  function start(){ document.body.classList.add("ready"); runName(); }
+  if(root.classList.contains("is-loading") && loader){
+    var c = document.getElementById("loader-n"), n = 0, t0 = performance.now(), dur = 1300;
+    (function tick(now){
+      n = Math.min(100, Math.round((now - t0) / dur * 100));
+      c.textContent = n + "%";
+      if(n < 100) requestAnimationFrame(tick);
+      else setTimeout(function(){
+        loader.classList.add("out");
+        setTimeout(function(){ root.classList.remove("is-loading"); loader.classList.remove("out"); start(); }, 650);
+      }, 180);
+    })(t0);
+  } else { if(loader) loader.hidden = true; start(); }
+
+  // Fitas: andam sozinhas e aceleram quando a página rola
+  var tracks = [].slice.call(document.querySelectorAll(".ticker-track"));
+  if(!reduce && tracks.length && tracks[0].animate){
+    var anims = tracks.map(function(tr, i){
+      return tr.animate([{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }], { duration: 38000 + i * 6000, iterations: Infinity, direction: i % 2 ? "reverse" : "normal" });
+    });
+    var lastY = window.scrollY, boost = 0;
+    window.addEventListener("scroll", function(){ boost = Math.min(7, boost + Math.abs(window.scrollY - lastY) / 40); lastY = window.scrollY; }, { passive: true });
+    (function loop(){ boost *= .92; anims.forEach(function(a){ a.playbackRate = 1 + boost; }); requestAnimationFrame(loop); })();
+  }
+
+  // Aparecer ao rolar
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
+  document.querySelectorAll(".reveal, .throw").forEach(function(el){ if(io && !reduce) io.observe(el); else el.classList.add("in"); });
+
+  // Adesivos que dá para arrastar (descolar e colar de novo)
+  document.querySelectorAll(".stat").forEach(function(s){
+    var x = 0, y = 0, sx, sy, id = null;
+    s.addEventListener("pointerdown", function(e){ id = e.pointerId; sx = e.clientX - x; sy = e.clientY - y; s.setPointerCapture(id); s.classList.add("dragging"); });
+    s.addEventListener("pointermove", function(e){ if(e.pointerId !== id) return; x = e.clientX - sx; y = e.clientY - sy; s.style.transform = "translate(" + x + "px," + y + "px) scale(1.06)"; });
+    function up(e){ if(e.pointerId !== id) return; id = null; s.classList.remove("dragging"); s.style.transform = "translate(" + x + "px," + y + "px)"; }
+    s.addEventListener("pointerup", up); s.addEventListener("pointercancel", up);
+  });
+
+  // Filtros e busca
   var cat = "all", kind = "all", q = "";
   var busca = document.getElementById("busca");
   function norm(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -702,7 +890,12 @@ JS = r"""
       var c = s.querySelector(".count");
       if(c) c.textContent = n + " " + (n === 1 ? c.dataset.one : c.dataset.many);
     });
+    sections.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
     document.getElementById("vazio").hidden = !!sections.querySelector(".section:not([hidden])");
+  }
+  function toTop(el, off){
+    var top = el.getBoundingClientRect().top + window.scrollY - (off || 0);
+    window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
   }
   busca.addEventListener("input", function(){ q = norm(busca.value.trim()); refresh(); });
   sections.addEventListener("click", function(e){
@@ -711,8 +904,7 @@ JS = r"""
     cat = "all";
     filter.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.f === "all" ? "true" : "false"); });
     refresh();
-    var top = busca.getBoundingClientRect().top + window.scrollY - 16;
-    window.scrollTo({ top: top, behavior: "smooth" });
+    toTop(busca, nav.offsetHeight + 16);
   });
   var kinds = document.getElementById("kinds");
   kinds.addEventListener("click", function(e){
@@ -721,78 +913,57 @@ JS = r"""
     kinds.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     refresh();
   });
-
   function applyFilter(f, target){
     cat = f;
     filter.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); });
     refresh();
     var active = filter.querySelector('[data-f="' + f + '"]');
-    if(active && filter.scrollWidth > filter.clientWidth){
-      filter.scrollLeft = active.offsetLeft - filter.clientWidth / 2 + active.offsetWidth / 2;
-    }
+    if(active && filter.scrollWidth > filter.clientWidth){ filter.scrollLeft = active.offsetLeft - filter.clientWidth / 2 + active.offsetWidth / 2; }
     var el = target || sections;
-    var top = el.getBoundingClientRect().top + window.scrollY - filter.offsetHeight - 8;
-    if(target || window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+    var off = nav.offsetHeight + filter.offsetHeight + 8;
+    var top = el.getBoundingClientRect().top + window.scrollY - off;
+    if(target || window.scrollY > top) toTop(el, off);
   }
-
-  filter.addEventListener("click", function(e){
-    var b = e.target.closest("button"); if(!b) return;
-    applyFilter(b.dataset.f);
-  });
-
+  filter.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) applyFilter(b.dataset.f); });
   document.getElementById("atalhos").addEventListener("click", function(e){
     var a = e.target.closest("a[data-f]"); if(!a) return;
     e.preventDefault();
-    var t = document.getElementById(a.dataset.f);
-    applyFilter("all", t);
+    applyFilter("all", document.getElementById(a.dataset.f));
     if(history.replaceState) history.replaceState(null, "", "#" + a.dataset.f);
   });
 
-  // Guarda a escolha de idioma quando a pessoa usa o seletor
+  // Guarda a escolha de idioma
   document.querySelectorAll(".lang a[hreflang]").forEach(function(a){
-    a.addEventListener("click", function(){
-      try { localStorage.setItem("jcp-lang", a.dataset.lang); } catch(err){}
-    });
+    a.addEventListener("click", function(){ try { localStorage.setItem("jcp-lang", a.dataset.lang); } catch(err){} });
   });
 
-  // Animação do nome: "Prado da Silva" vira "Prava"
-  var el = document.getElementById("name"), caret = document.getElementById("caret");
-  var FULL = "Julio Cesar Prado da Silva", KEEP = "Julio Cesar Pra", FINAL = "Julio Cesar Prava";
-  // Ajusta o tamanho para o nome completo caber em uma linha, sem pular de linha na animação
-  var h1 = el.parentNode;
-  function fit(){
-    h1.style.fontSize = "";
-    var probe = document.createElement("span");
-    probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
-    probe.textContent = FULL;
-    h1.appendChild(probe);
-    var w = probe.getBoundingClientRect().width, avail = h1.clientWidth;
-    if(w > avail){ h1.style.fontSize = Math.floor(parseFloat(getComputedStyle(h1).fontSize) * avail / w * 0.9) + "px"; }
-    h1.removeChild(probe);
-  }
-  fit();
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  window.addEventListener("resize", fit);
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce){ el.textContent = FINAL; caret.hidden = true; return; }
-  var text = FULL;
-  function step(fn, ms){ setTimeout(fn, ms); }
-  function erase(){
-    if(text.length > KEEP.length){ text = text.slice(0, -1); el.textContent = text; step(erase, 70); }
-    else step(type, 350);
-  }
-  function type(){
-    if(text.length < FINAL.length){ text = FINAL.slice(0, text.length + 1); el.textContent = text; step(type, 140); }
-    else {
-      caret.addEventListener("animationend", function(){ caret.hidden = true; }, { once: true });
-      caret.classList.add("done");
+  // Nome: "Prado da Silva" vira "Prava", letra por letra, como recorte
+  var KEEP = "Pra", FINAL = "Prava";
+  function paint(t, animate){
+    el.innerHTML = "";
+    for(var i = 0; i < t.length; i++){
+      var s = document.createElement("span"); s.className = animate ? "cut" : "";
+      s.style.setProperty("--i", i); s.textContent = t[i] === " " ? "\u00a0" : t[i]; el.appendChild(s);
     }
   }
-  step(erase, 1400);
+  var text = "";
+  function runName(){
+    text = el.textContent;
+    if(reduce){ paint(FINAL, false); caret.hidden = true; return; }
+    paint(text, true);
+    setTimeout(erase, 1600);
+  }
+  function erase(){
+    if(text.length > KEEP.length){ text = text.slice(0, -1); paint(text, false); setTimeout(erase, 60); }
+    else setTimeout(type, 300);
+  }
+  function type(){
+    if(text.length < FINAL.length){ text = FINAL.slice(0, text.length + 1); paint(text, false); setTimeout(type, 130); }
+    else { caret.addEventListener("animationend", function(){ caret.hidden = true; }, { once: true }); caret.classList.add("done"); }
+  }
 })();
 """.strip()
 
-# Detecta o idioma do aparelho no primeiro acesso (roda antes da página aparecer)
 def lang_detect_script(page_lang, other_href):
     return (
       "<script>(function(){try{var k='jcp-lang',s=localStorage;s.setItem('jcp-t','1');s.removeItem('jcp-t');"
@@ -819,8 +990,16 @@ def ordered(cat_id):
 def host(url):
     return url.split("//", 1)[1].split("/", 1)[0].removeprefix("www.")
 
-def li(i, lang):  # índice do idioma nas tuplas
+def li(i, lang):
     return 0 if lang == "pt" else 1
+
+def link_of(p, k):
+    return p["url"][k] if isinstance(p["url"], tuple) else p["url"]
+
+def cat_style(cid):
+    c = next(x for x in CATEGORIES if x["id"] == cid)
+    fg = "#FFFDF8" if cid in LIGHT_TEXT else "var(--ink)"
+    return f'--c:var({c["color"]});--bg:var({c["color"]});--fg:{fg}'
 
 BLOG_HOSTS = ("tumblr.com", "medium.com", "wordpress.com", "design.blog", "instagram.com", "facebook.com")
 def kind(p):
@@ -832,114 +1011,159 @@ def kind(p):
 def render_card(p, lang):
     u = UI[lang]; k = li(None, lang)
     name, desc = p["name"][k], p["desc"][k]
-    chips = ""  # etiquetas removidas dos cards a pedido do Julio (2026-12-12); o card tracejado indica o que está em andamento
-    link = p["url"][k] if isinstance(p["url"], tuple) else p["url"]
+    link = link_of(p, k)
     if link:
         title = f'<a href="{e(link)}" target="_blank" rel="noopener">{e(name)} <span class="arrow" aria-hidden="true">↗</span></a>'
         url = f'<span class="url">{e(host(link).rstrip("/"))}</span>'
     else:
-        title, url = e(name), ""
+        title, url = e(name), f'<span class="url">{e(u[p["status"]] if p["status"] else "")}</span>'
     cls = "card is-wip" if p["status"] else "card"
-    tags = f'<div class="tags">{chips}</div>' if chips else ""
     sk = "".join(f'<li><button type="button" data-skill="{e(SKILL_NAMES[x][k])}" title="{e(u["skill_title"])}">{e(SKILL_NAMES[x][k])}</button></li>' for x in p["skills"])
     skills = (f'<details class="skills"><summary>{e(u["skills_label"])} <span class="n">{len(p["skills"])}</span></summary>'
               f'<ul>{sk}</ul></details>') if sk else ""
-    return f'<li data-kind="{kind(p)}"><article class="{cls}">{tags}<h3>{title}</h3><p>{e(desc)}</p>{skills}{url}</article></li>'
+    return f'<li data-kind="{kind(p)}"><article class="{cls}"><h3>{title}</h3><p>{e(desc)}</p>{skills}{url}</article></li>'
 
 def count_label(n, lang):
     u = UI[lang]
     return f'{n} {u["project_one"] if n == 1 else u["project_many"]}'
 
+ROTS = [-2.5, 1.8, -1.2, 2.6, -1.8, 1.1, -2.2, 2.0, -.8, 1.5, -1.5]
+
 def render_body(lang, links):
     u = UI[lang]; k = li(None, lang)
     pt_cur = "true" if lang == "pt" else "false"
     en_cur = "true" if lang == "en" else "false"
+    lang_nav = (f'<nav class="lang" aria-label="{e(u["lang_label"])}">'
+                f'<a href="{links["pt"]}" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="{pt_cur}">PT</a>'
+                f'<a href="{links["en"]}" hreflang="en-AU" lang="en-AU" data-lang="en" aria-current="{en_cur}">EN</a></nav>')
     socials = "".join(f'<li><a href="{e(h)}" target="_blank" rel="noopener me">{e(n)}</a></li>' for n, h in SOCIALS)
     stats = "".join(f'<li class="stat stat-{i+1}"><b>{e(a)}</b>{e(b)}</li>' for i, (a, b) in enumerate(u["stats"]))
+
+    # adesivos da tela de carregamento
+    pile = [("design", -12, -30, -14), ("ia", 18, -8, 9), ("inter", -22, 22, -6), ("pens", 20, 34, 12), ("livro", -4, 4, -3), ("cur", 6, -44, 7)]
+    stickers = "".join(
+        f'<span style="background:var({next(c for c in CATEGORIES if c["id"] == cid)["color"]});color:{"#FFFDF8" if cid in LIGHT_TEXT else "var(--ink)"};'
+        f'--x:{x}px;--y:{y}px;--r:{r}deg;--d:{i * 170}ms">{e(next(c for c in CATEGORIES if c["id"] == cid)[lang][1] or next(c for c in CATEGORIES if c["id"] == cid)[lang][0])}</span>'
+        for i, (cid, x, y, r) in enumerate(pile))
+
+    ticker_words = "".join(f"<span>{e(w)}</span>" for w in u["ticker"])
+    cats = [c for c in CATEGORIES if c.get("menu", True)]
     tiles = "".join(
-        f'<li><a class="tile{" dark-text" if c.get("dark") else ""}" href="#{c["id"]}" data-f="{c["id"]}" style="background:var({c["color"]})">'
-        f'{e(c[lang][0])}<small>{count_label(len(ordered(c["id"])), lang)}</small></a></li>'
-        for c in CATEGORIES[:4])
+        f'<li class="reveal"><a class="sheet-tile" href="#{c["id"]}" data-f="{c["id"]}" style="{cat_style(c["id"])};--rot:{ROTS[i % len(ROTS)]}deg">'
+        f'<i class="tape" aria-hidden="true"></i><b>{e(c[lang][0])}</b><small>{e(u["project_many"])}<span>{len(ordered(c["id"]))}</span></small></a></li>'
+        for i, c in enumerate(cats))
+
+    pols = []
+    for i, (cid, pname) in enumerate(FEATURED):
+        p = next((x for x in PROJECTS if x["cat"] == cid and x["name"][0] == pname), None)
+        if not p: continue
+        link = link_of(p, k)
+        if not link: continue
+        cname = next(c for c in CATEGORIES if c["id"] == cid)[lang]
+        pols.append(
+          f'<li><a class="polaroid throw" href="{e(link)}" target="_blank" rel="noopener" style="{cat_style(cid)};--rot:{ROTS[(i * 3) % len(ROTS)]}deg;--i:{i};--tx:{(i % 3 - 1) * 40}px">'
+          f'<i class="tape" aria-hidden="true"></i><span class="photo"><b>{e(p["name"][k])}</b><i>{e(p["desc"][k])}</i></span>'
+          f'<span class="cap">{e(cname[1] or cname[0])}<span>{e(u["visit"])} ↗</span></span></a></li>')
+
     chips = f'<button type="button" data-f="all" aria-pressed="true">{e(u["all"])}</button>' + "".join(
         f'<button type="button" data-f="{c["id"]}" aria-pressed="false" aria-controls="{c["id"]}" style="--dot:var({c["color"]})"'
         + (f' title="{e(c[lang][0])}"' if c[lang][1] else "")
         + f'><i aria-hidden="true"></i>{e(c[lang][1] or c[lang][0])}</button>'
-        for c in CATEGORIES if c.get("menu", True))
+        for c in cats)
+
     secs = []
     for c in CATEGORIES:
         items = ordered(c["id"])
         if not items: continue
-        dark = " dark-text" if c.get("dark") else ""
         secs.append(
-          f'<section class="section" id="{c["id"]}" data-cat="{c["id"]}" style="--c:var({c["color"]})" aria-labelledby="h-{c["id"]}">'
-          f'<div class="sec-head{dark}"><div><h2 id="h-{c["id"]}">{e(c[lang][0])}</h2><p>{e(c[lang][2])}</p></div>'
+          f'<section class="section" id="{c["id"]}" data-cat="{c["id"]}" style="{cat_style(c["id"])}" aria-labelledby="h-{c["id"]}">'
+          f'<div class="sec-head reveal"><div><h2 id="h-{c["id"]}">{e(c[lang][0])}</h2><p>{e(c[lang][2])}</p></div>'
           f'<span class="count" data-one="{e(u["project_one"])}" data-many="{e(u["project_many"])}">{count_label(len(items), lang)}</span></div>'
           f'<ul class="grid">{"".join(render_card(p, lang) for p in items)}</ul></section>')
     d = LAST_UPDATED
+    tag = e(u["tagline"])
+    first, _, rest = tag.partition(",")
+    tagline = f'<mark>{first}</mark>,{rest}' if rest else tag
+
     return f"""<a class="skip" href="#projetos">{e(u["skip"])}</a>
-<div class="wrap">
-  <div class="topbar">
-    <nav class="lang" aria-label="{e(u["lang_label"])}">
-      <a href="{links["pt"]}" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="{pt_cur}">PT</a>
-      <a href="{links["en"]}" hreflang="en-AU" lang="en-AU" data-lang="en" aria-current="{en_cur}">EN</a>
-    </nav>
+<div class="loader" id="loader" aria-hidden="true"><div class="loader-inner"><div class="loader-pile">{stickers}</div>
+<div class="loader-count"><span id="loader-n">0%</span><small>{e(u["loading"])}</small></div></div></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><img src="{links["img"]}avatar.webp" alt="" width="38" height="38">Julio Cesar Prava</a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">{e(u["menu"])}</button>
+  <ul class="nav-links" id="nav-links">
+    <li><a class="lnk" href="#destaques">{e(u["nav_featured"])}</a></li>
+    <li><a class="lnk" href="#todos">{e(u["nav_projects"])}</a></li>
+    <li><a class="lnk" href="#contato">{e(u["nav_contact"])}</a></li>
+    <li>{lang_nav}</li>
+    <li><button class="menu-btn close-menu" type="button">{e(u["close"])}</button></li>
+  </ul>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <p class="hello">{e(u["hello"])}</p>
+    <h1><span class="sr-only">Julio Cesar Prava</span><span aria-hidden="true"><span class="strip">Julio Cesar</span><br><span class="strip"><span id="name">Prado da Silva</span><span class="caret" id="caret"></span></span></span></h1>
+    <p class="tagline">{tagline}</p>
+    <p class="bio">{e(u["bio"])}</p>
+    <ul class="socials" aria-label="{e(u["socials"])}">{socials}</ul>
   </div>
-  <header class="hero">
-    <div class="hero-main">
-      <div class="intro">
-        <p class="hello">{e(u["hello"])}</p>
-        <h1><span class="sr-only">Julio Cesar Prava</span><span id="name" aria-hidden="true">Julio Cesar Prado da Silva</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
-        <p class="bio">{e(u["bio"])}</p>
-        <ul class="socials" aria-label="{e(u["socials"])}">{socials}</ul>
-      </div>
-      <figure class="me">
-        <img src="{links["img"]}avatar.webp" alt="{e(u["avatar_alt"])}" width="444" height="520" fetchpriority="high" decoding="async">
-        <ul class="stats">{stats}</ul>
-      </figure>
-    </div>
-    <ul class="hero-tiles" id="atalhos" aria-label="{e(u["shortcuts"])}">{tiles}</ul>
-  </header>
+  <figure class="collage">
+    <span class="board" aria-hidden="true"></span>
+    <span class="me"><img src="{links["img"]}avatar.webp" alt="{e(u["avatar_alt"])}" width="444" height="520" fetchpriority="high" decoding="async"></span>
+    <i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i>
+    <ul class="stats">{stats}</ul>
+    <figcaption class="drag-hint" aria-hidden="true">{e(u["drag_hint"])}</figcaption>
+  </figure>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">{ticker_words}{ticker_words}</div></div>
+<div class="ticker alt" aria-hidden="true"><div class="ticker-track">{"".join(f"<span>{e(w)}</span>" for w in [u["lead"]])*4}</div></div>
+
+<section class="block" aria-labelledby="h-cats"><div class="wrap">
+  <div class="block-head"><h2 id="h-cats">{e(u["cats_title"])}</h2><span class="note">{e(u["cats_note"])}</span></div>
+  <ul class="sheets" id="atalhos" aria-label="{e(u["shortcuts"])}">{tiles}</ul>
+</div></section>
+
+<section class="block" id="destaques" aria-labelledby="h-feat"><div class="wrap">
+  <div class="block-head"><h2 id="h-feat">{e(u["featured_title"])}</h2><span class="note">{e(u["featured_note"])}</span></div>
+  <ul class="polaroids">{"".join(pols)}</ul>
+</div></section>
+
+<section class="block" id="todos" aria-labelledby="h-all"><div class="wrap">
+  <div class="block-head"><h2 id="h-all">{e(u["projects_title"])}</h2><span class="note">{e(u["projects_note"])}</span></div>
   <div class="tools">
-  <div class="search" role="search"><label class="sr-only" for="busca">{e(u["search_label"])}</label><input type="search" id="busca" placeholder="{e(u["search_ph"])}" autocomplete="off" spellcheck="false"></div>
-  <nav class="kinds" id="kinds" aria-label="{e(u["kinds_label"])}">{"".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(n)}</button>' for k, n in u["kinds"])}</nav>
+    <div class="search" role="search"><label class="sr-only" for="busca">{e(u["search_label"])}</label><input type="search" id="busca" placeholder="{e(u["search_ph"])}" autocomplete="off" spellcheck="false"></div>
+    <nav class="kinds" id="kinds" aria-label="{e(u["kinds_label"])}">{"".join(f'<button type="button" data-k="{kk}" aria-pressed="{"true" if kk == "all" else "false"}">{e(n)}</button>' for kk, n in u["kinds"])}</nav>
   </div>
   <nav class="filter" id="filter" aria-label="{e(u["filter_label"])}">{chips}</nav>
-  <main id="projetos">{"".join(secs)}<p class="empty" id="vazio" role="status" hidden>{e(u["empty"])}</p></main>
-  <section class="invite" aria-labelledby="h-invite">
-    <div><h2 id="h-invite">{e(u["invite_title"])}</h2><p>{e(u["invite_text"])}</p></div>
-    <div class="invite-actions">
-      <a class="btn btn-dark" href="https://instagram.com/sencientista" target="_blank" rel="noopener">{e(u["invite_ig"])}</a>
-      <a class="btn btn-line" href="https://linkedin.com/in/juliocesarprava" target="_blank" rel="noopener">{e(u["invite_li"])}</a>
-    </div>
-  </section>
-  <footer>
-    <span>© {d.year} Julio Cesar Prava · {e(u["place"])} · {e(u["rights"])}</span>
-    <span><a href="{links["privacy"]}">{e(u["privacy"])}</a> · {e(u["updated"])}: <time datetime="{d.isoformat()}">{fmt_date(d, lang)}</time></span>
-  </footer>
-</div>
+  <div id="projetos">{"".join(secs)}<p class="empty" id="vazio" role="status" hidden>{e(u["empty"])}</p></div>
+</div></section>
+
+<section class="invite" id="contato" aria-labelledby="h-invite"><div class="wrap">
+  <div><span class="note">{e(u["invite_note"])}</span><h2 id="h-invite">{e(u["invite_title"])}</h2><p>{e(u["invite_text"])}</p></div>
+  <div class="invite-actions">
+    <a class="btn btn-dark" href="https://instagram.com/sencientista" target="_blank" rel="noopener">{e(u["invite_ig"])}</a>
+    <a class="btn btn-line" href="https://linkedin.com/in/juliocesarprava" target="_blank" rel="noopener">{e(u["invite_li"])}</a>
+  </div>
+  <span class="sticker" aria-hidden="true">Made in<br>Brisbane</span>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>© {d.year} Julio Cesar Prava · {e(u["place"])} · {e(u["rights"])}</span>
+  <span><a href="{links["privacy"]}">{e(u["privacy"])}</a> · {e(u["updated"])}: <time datetime="{d.isoformat()}">{fmt_date(d, lang)}</time></span>
+</div></footer>
 <script>{JS}</script>"""
 
 def json_ld(lang, url):
     u = UI[lang]
     data = {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "url": url,
-      "name": u["seo_title"],
-      "description": u["seo_desc"],
-      "inLanguage": u["html_lang"],
-      "dateModified": LAST_UPDATED.isoformat(),
+      "@context": "https://schema.org", "@type": "ProfilePage", "url": url, "name": u["seo_title"],
+      "description": u["seo_desc"], "inLanguage": u["html_lang"], "dateModified": LAST_UPDATED.isoformat(),
       "mainEntity": {
-        "@type": "Person",
-        "@id": SITE_URL + "/#julio",
-        "name": "Julio Cesar Prava",
-        "alternateName": "Julio Cesar Prado da Silva",
-        "jobTitle": u["job"],
-        "image": SITE_URL + "/og-image.png",
-        "url": SITE_URL + "/",
-        "homeLocation": {"@type": "Place", "name": "Brisbane, Queensland, Australia"},
-        "nationality": {"@type": "Country", "name": "Brazil"},
-        "knowsLanguage": ["pt-BR", "en"],
+        "@type": "Person", "@id": SITE_URL + "/#julio", "name": "Julio Cesar Prava",
+        "alternateName": "Julio Cesar Prado da Silva", "jobTitle": u["job"], "image": SITE_URL + "/og-image.png",
+        "url": SITE_URL + "/", "homeLocation": {"@type": "Place", "name": "Brisbane, Queensland, Australia"},
+        "nationality": {"@type": "Country", "name": "Brazil"}, "knowsLanguage": ["pt-BR", "en"],
         "knowsAbout": ["Graphic design", "Prepress", "Artificial intelligence", "Critical thinking", "Veganism", "Study abroad in Australia"],
         "sameAs": SAME_AS,
       },
@@ -951,11 +1175,22 @@ ICONS = '''<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">'''
 
-NOSCRIPT = '<noscript><style>#name,#caret,.filter,.kinds,.search{display:none!important}.hero h1 .sr-only{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible;white-space:nowrap}</style></noscript>'
+NOSCRIPT = '<noscript><style>.caret,.filter,.kinds,.search,.loader{display:none!important}.reveal,.throw,.cut{opacity:1!important;transform:none!important}</style></noscript>'
 
-FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+FONTS = '''<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800;900&family=Figtree:wght@400;600;700&display=swap">'''
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">'''
+
+THEME = "#F1EFE8"
+
+def head_common(lang, extra=""):
+    return f"""{FONTS}
+{NOSCRIPT}
+<style>
+{CSS}
+</style>{extra}"""
 
 def page_github(lang):
     u = UI[lang]
@@ -966,12 +1201,12 @@ def page_github(lang):
 <html lang="{u["html_lang"]}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(u["seo_title"])}</title>
 <meta name="description" content="{e(u["seo_desc"])}">
 <meta name="author" content="Julio Cesar Prava">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#F3F2F8">
+<meta name="theme-color" content="{THEME}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE_URL}/">
 <link rel="alternate" hreflang="en-AU" href="{SITE_URL}/en/">
@@ -996,11 +1231,8 @@ def page_github(lang):
 <meta name="twitter:description" content="{e(u["seo_desc"])}">
 <meta name="twitter:image" content="{SITE_URL}/og-image.png">
 {lang_detect_script(lang, other)}
-{FONTS}
-{NOSCRIPT}
-<style>
-{CSS}
-</style>
+{LOADER_HEAD}
+{head_common(lang)}
 {json_ld(lang, url)}
 </head>
 <body>
@@ -1010,36 +1242,25 @@ def page_github(lang):
 """
 
 def page_preview(lang):
-    # Pré-visualização no Claude: a página PT é envolvida pelo próprio visualizador; a EN é um arquivo à parte
     if lang == "pt":
         links = {"pt": "index.html", "en": "en/index.html", "img": "", "privacy": "privacidade/index.html"}
-        return f"""<title>Julio Cesar Prava</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="{e(UI["pt"]["seo_desc"])}">
-{lang_detect_script("pt", "en/index.html")}
-{FONTS}
-{NOSCRIPT}
-<style>
-{CSS}
-</style>
-{render_body("pt", links)}
-"""
-    links = {"pt": "../index.html", "en": "index.html", "img": "../", "privacy": "privacy/index.html"}
+        other = "en/index.html"
+    else:
+        links = {"pt": "../index.html", "en": "index.html", "img": "../", "privacy": "privacy/index.html"}
+        other = "../index.html"
     return f"""<!doctype html>
-<html lang="en-AU">
+<html lang="{UI[lang]["html_lang"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julio Cesar Prava</title>
-{lang_detect_script("en", "../index.html")}
-{FONTS}
-{NOSCRIPT}
-<style>
-{CSS}
-</style>
+<meta name="description" content="{e(UI[lang]["seo_desc"])}">
+{lang_detect_script(lang, other)}
+{LOADER_HEAD}
+{head_common(lang)}
 </head>
 <body>
-{render_body("en", links)}
+{render_body(lang, links)}
 </body>
 </html>
 """
@@ -1052,45 +1273,43 @@ def page_404():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada · Julio Cesar Prava</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="{THEME}">
 {ICONS}
-{FONTS}
-<style>
-{CSS}
-.nf{{min-height:80vh; display:grid; place-items:center; text-align:center}}
-.nf h1{{font:900 clamp(40px,8vw,88px)/1 var(--font-display); margin:0 0 12px}}
-.nf p{{color:var(--muted); margin:0 0 24px}}
-</style>
+{head_common("pt", '''
+<style>.nf{{min-height:82vh;display:grid;place-items:center;text-align:center;padding:24px}}
+.nf h1{{font:900 clamp(90px,20vw,220px)/.85 var(--font-display);letter-spacing:-.06em;margin:0 0 8px;display:inline-block;background:var(--yellow);padding:0 .1em;transform:rotate(-3deg);box-shadow:var(--shadow)}}
+.nf p{{font:400 26px/1.2 var(--font-serif);font-style:italic;color:var(--muted);margin:18px 0 28px}}
+.nf .btn{{margin:6px}}</style>'''.replace("{{", "{").replace("}}", "}"))}
 </head>
 <body>
 <main class="nf"><div>
 <h1>404</h1>
-<p>Esta página não existe. <span lang="en-AU">This page doesn't exist.</span></p>
+<p>Esta página foi recortada. <span lang="en-AU">This page got cut out.</span></p>
 <p><a class="btn btn-dark" href="/">Ver projetos</a> <a class="btn btn-line" href="/en/" lang="en-AU">See projects</a></p>
 </div></main>
-<footer><span>© {LAST_UPDATED.year} Julio Cesar Prava</span><span><a href="/privacidade/">Privacidade</a> · <a href="/en/privacy/" lang="en-AU">Privacy</a></span></footer>
+<footer><div class="wrap"><span>© {LAST_UPDATED.year} Julio Cesar Prava</span><span><a href="/privacidade/">Privacidade</a> · <a href="/en/privacy/" lang="en-AU">Privacy</a></span></div></footer>
 </body>
 </html>
 """
-
 PRIVACY_BODY = {
   "pt": """<p>Este é um site pessoal e estático, que apenas mostra os meus projetos. Não há cadastro, formulário, comentários, anúncios nem ferramentas de análise ou rastreamento.</p>
 <h2>O que fica salvo no seu aparelho</h2>
-<p>O site guarda uma única preferência no armazenamento local do navegador (<code>localStorage</code>): o idioma escolhido, português ou inglês, para abrir a versão certa na próxima visita. Esse dado não sai do seu aparelho e você pode apagá-lo limpando os dados do site no navegador. O site não usa cookies.</p>
+<p>O site guarda uma preferência no armazenamento local do navegador (<code>localStorage</code>): o idioma escolhido, português ou inglês, para abrir a versão certa na próxima visita. Também anota, só durante a visita (<code>sessionStorage</code>), que a animação de abertura já foi mostrada. Esse dado não sai do seu aparelho e você pode apagá-lo limpando os dados do site no navegador. O site não usa cookies.</p>
 <h2>Serviços de terceiros</h2>
 <ul>
 <li><strong>GitHub Pages</strong> hospeda o site. Como qualquer servidor, ele recebe o endereço IP e dados técnicos do navegador para entregar a página e proteger o serviço. Veja a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaração de privacidade do GitHub</a>.</li>
-<li><strong>Google Fonts</strong> fornece as fontes do site, então o seu navegador faz um pedido aos servidores do Google ao abrir a página. Veja a <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">política do Google Fonts</a>.</li>
+<li><strong>Fontshare</strong> (Indian Type Foundry) e <strong>Google Fonts</strong> fornecem as fontes do site, então o seu navegador faz um pedido aos servidores deles ao abrir a página. Veja a <a href="https://www.fontshare.com/terms" rel="noopener">página do Fontshare</a> e a <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">política do Google Fonts</a>.</li>
 </ul>
 <p>Os links dos cards levam a outros sites, cada um com a sua própria política de privacidade.</p>
 <h2>Contato</h2>
 <p>Dúvidas sobre privacidade: fale comigo pelo <a href="https://instagram.com/sencientista" rel="noopener">Instagram</a> ou pelo <a href="https://linkedin.com/in/juliocesarprava" rel="noopener">LinkedIn</a>.</p>""",
   "en": """<p>This is a personal, static website that simply shows my projects. There's no sign-up, no forms, no comments, no ads and no analytics or tracking tools.</p>
 <h2>What's stored on your device</h2>
-<p>The site keeps a single preference in your browser's local storage (<code>localStorage</code>): the language you picked, Portuguese or English, so the right version opens next time. It never leaves your device, and you can delete it by clearing this site's data in your browser. The site doesn't use cookies.</p>
+<p>The site keeps one preference in your browser's local storage (<code>localStorage</code>): the language you picked, Portuguese or English, so the right version opens next time. It also notes, for the current visit only (<code>sessionStorage</code>), that the opening animation has already played. It never leaves your device, and you can delete it by clearing this site's data in your browser. The site doesn't use cookies.</p>
 <h2>Third-party services</h2>
 <ul>
 <li><strong>GitHub Pages</strong> hosts the site. Like any web server, it receives your IP address and technical browser details to deliver the page and keep the service secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</li>
-<li><strong>Google Fonts</strong> serves the site's fonts, so your browser makes a request to Google's servers when the page loads. See the <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">Google Fonts privacy FAQ</a>.</li>
+<li><strong>Fontshare</strong> (Indian Type Foundry) and <strong>Google Fonts</strong> serve the site's fonts, so your browser makes a request to their servers when the page loads. See <a href="https://www.fontshare.com/terms" rel="noopener">Fontshare's terms</a> and the <a href="https://developers.google.com/fonts/faq/privacy" rel="noopener">Google Fonts privacy FAQ</a>.</li>
 </ul>
 <p>Project cards link to other websites, each with its own privacy policy.</p>
 <h2>Contact</h2>
@@ -1110,7 +1329,7 @@ def page_privacy(lang):
 <title>{e(u["privacy_seo"])}</title>
 <meta name="description" content="{e(u["privacy_desc"])}">
 <meta name="author" content="Julio Cesar Prava">
-<meta name="theme-color" content="#F3F2F8">
+<meta name="theme-color" content="{THEME}">
 <link rel="canonical" href="{SITE_URL}{path}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE_URL}/privacidade/">
 <link rel="alternate" hreflang="en-AU" href="{SITE_URL}/en/privacy/">
@@ -1122,15 +1341,13 @@ def page_privacy(lang):
 <meta property="og:image" content="{SITE_URL}/og-image.png">
 <meta property="og:locale" content="{u["og_locale"]}">
 {ICONS}
-{FONTS}
-<style>
-{CSS}
-</style>
+{head_common(lang)}
 </head>
-<body>
+<body class="legal">
 <a class="skip" href="#conteudo">{"Pular para o conteúdo" if lang == "pt" else "Skip to content"}</a>
-<div class="wrap legal">
+<div class="wrap">
   <nav class="topbar" aria-label="{e(u["lang_label"])}">
+    <a class="logo" href="{home}"><img src="/avatar.webp" alt="" width="38" height="38">Julio Cesar Prava</a>
     <div class="lang">
       <a href="/privacidade/" hreflang="pt-BR" lang="pt-BR" aria-current="{"true" if lang == "pt" else "false"}">PT</a>
       <a href="/en/privacy/" hreflang="en-AU" lang="en-AU" aria-current="{"true" if lang == "en" else "false"}">EN</a>
@@ -1138,14 +1355,15 @@ def page_privacy(lang):
   </nav>
   <main id="conteudo">
     <article>
+      <i class="tape" aria-hidden="true"></i>
       <h1>{e(u["privacy_title"])}</h1>
       <p>{e(u["updated"])}: <time datetime="{d.isoformat()}">{fmt_date(d, lang)}</time></p>
       {PRIVACY_BODY[lang]}
       <p><a class="btn btn-dark" href="{home}">{e(u["back"])}</a></p>
     </article>
   </main>
-  <footer><span>© {d.year} Julio Cesar Prava · {e(u["place"])} · {e(u["rights"])}</span></footer>
 </div>
+<footer><div class="wrap"><span>© {d.year} Julio Cesar Prava · {e(u["place"])} · {e(u["rights"])}</span></div></footer>
 </body>
 </html>
 """
@@ -1155,8 +1373,8 @@ MANIFEST = {
   "short_name": "Julio Prava",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F3F2F8",
-  "theme_color": "#F3F2F8",
+  "background_color": THEME,
+  "theme_color": THEME,
   "icons": [
     {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -1178,7 +1396,6 @@ def sitemap():
 # IMAGENS (compartilhamento e ícones), geradas a partir do avatar
 # ------------------------------------------------------------------
 def _png(im, path):
-    # 256 cores com pontilhado: metade do peso, sem perda visível nestas ilustrações
     from PIL import Image
     im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(path, optimize=True)
 
@@ -1186,33 +1403,42 @@ def make_images(out):
     from PIL import Image, ImageDraw, ImageFont
     av = Image.open(os.path.join(ROOT, "assets", "avatar.webp")).convert("RGBA")
     bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    reg = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    # Ícones: rosto do avatar sobre amarelo (favicon, retina, Android e PWA)
+    serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"
     face = av.crop((40, 0, av.width - 40, av.width - 80))
     for size, name, scale in ((64, "favicon.png", .92), (180, "apple-touch-icon.png", .92), (192, "icon-192.png", .92),
                               (512, "icon-512.png", .92), (512, "icon-512-maskable.png", .72)):
-        bg = Image.new("RGBA", (size, size), "#FFC21F")
+        bg = Image.new("RGBA", (size, size), "#FFE14A")
         k = size * scale / max(face.size)
         f = face.resize((round(face.width * k), round(face.height * k)), Image.LANCZOS)
         bg.paste(f, ((size - f.width) // 2, size - f.height), f)
         _png(bg.convert("RGB"), os.path.join(out, name))
-
-    if not (os.path.exists(bold) and os.path.exists(reg)):
+    if not os.path.exists(bold):
         print("aviso: fontes DejaVu não encontradas; og-image mantida como está")
         return
-
-    og = Image.new("RGB", (1200, 630), "#F3F2F8")
+    if not os.path.exists(serif): serif = bold
+    og = Image.new("RGB", (1200, 630), "#F1EFE8")
     d = ImageDraw.Draw(og)
-    d.rounded_rectangle((40, 40, 1160, 590), 48, fill="#FFFFFF", outline="#E3E1EC", width=3)
-    d.text((100, 120), "G'DAY, EU SOU", font=ImageFont.truetype(bold, 28), fill="#5E5B6E")
-    d.text((96, 165), "Julio Cesar", font=ImageFont.truetype(bold, 84), fill="#16141F")
-    d.text((96, 260), "Prava", font=ImageFont.truetype(bold, 84), fill="#16141F")
-    d.text((100, 380), "Design · IA · Intercâmbio · Livros", font=ImageFont.truetype(reg, 30), fill="#5E5B6E")
-    colors = ["#F2661B", "#5B3FD1", "#0E855C", "#DB2877", "#C62F3A", "#FFC21F", "#1463F3"]
+    # papel kraft e folha azul atrás do avatar
+    kraft = Image.new("RGBA", (470, 520), "#D9C3A0").rotate(4, expand=True)
+    og.paste(kraft, (680, 70), kraft)
+    blue = Image.new("RGBA", (330, 360), "#2F3DFF").rotate(-6, expand=True)
+    og.paste(blue, (800, 150), blue)
+    # faixa amarela + nome em tiras de papel
+    tag = Image.new("RGBA", (300, 50), "#FFE14A"); ImageDraw.Draw(tag).text((18, 10), "G'DAY, EU SOU", font=ImageFont.truetype(bold, 26), fill="#141414")
+    tag = tag.rotate(2, expand=True, resample=Image.BICUBIC); og.paste(tag, (80, 90), tag)
+    for i, (txt, y, rot) in enumerate((("Julio Cesar", 170, 1.2), ("Prava", 290, -1.4))):
+        fnt = ImageFont.truetype(bold, 96)
+        w = int(d.textlength(txt, font=fnt)) + 40
+        strip = Image.new("RGBA", (w, 122), "#FFFDF8")
+        ImageDraw.Draw(strip).text((20, 4), txt, font=fnt, fill="#141414")
+        strip = strip.rotate(rot, expand=True, resample=Image.BICUBIC)
+        og.paste(strip, (70 + i * 40, y), strip)
+    d.text((86, 450), "design, ideias e boas listas", font=ImageFont.truetype(serif, 34), fill="#55524B")
+    colors = ["#FF5317", "#2F3DFF", "#35C17E", "#FF8CC2", "#FFE14A", "#86CDF7", "#141414"]
     for i, c in enumerate(colors):
-        d.rounded_rectangle((100 + i * 62, 460, 148 + i * 62, 508), 14, fill=c)
-    a = av.copy(); a.thumbnail((440, 516))
-    og.paste(a, (1160 - a.width - 40, 590 - a.height), a)
+        d.ellipse((90 + i * 58, 520, 132 + i * 58, 562), fill=c, outline="#141414", width=3)
+    a = av.copy(); a.thumbnail((430, 500))
+    og.paste(a, (1150 - a.width - 40, 630 - a.height), a)
     _png(og, os.path.join(out, "og-image.png"))
 
 # ------------------------------------------------------------------
@@ -1243,7 +1469,6 @@ def main():
     write(os.path.join(prev, "privacidade", "index.html"), page_privacy("pt"))
     write(os.path.join(prev, "en", "privacy", "index.html"), page_privacy("en"))
     shutil.copy(os.path.join(ROOT, "assets", "avatar.webp"), prev)
-    with open(os.path.join(ROOT, "check.js"), "w") as f: f.write(JS)
     print("ok:", dist)
 
 if __name__ == "__main__":
