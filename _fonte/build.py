@@ -436,14 +436,12 @@ for _p in PROJECTS:
 # TEXTOS DO NOVO VISUAL (colagem / scrapbook)
 # ------------------------------------------------------------------
 UI["pt"].update({
-  "nav_projects": "Projetos", "nav_featured": "Destaques", "nav_contact": "Contato", "menu": "Menu", "close": "Fechar",
+  "nav_projects": "Projetos", "nav_contact": "Contato", "menu": "Menu", "close": "Fechar",
   "tagline": "design, ideias e boas listas",
   "lead": "Faço sites, bibliotecas, guias, testes e livros. Tudo recortado, colado e publicado à mão, de Brisbane para o mundo.",
   "drag_hint": "pode arrastar os adesivos",
   "cats_title": "Escolha uma pilha",
   "cats_note": "cada folha é uma categoria",
-  "featured_title": "Os queridinhos",
-  "featured_note": "alguns favoritos da casa",
   "projects_title": "Todos os projetos",
   "projects_note": "recorte por tema, tipo ou habilidade",
   "loading": "Recortando e colando",
@@ -452,14 +450,12 @@ UI["pt"].update({
   "visit": "Visitar",
 })
 UI["en"].update({
-  "nav_projects": "Projects", "nav_featured": "Favourites", "nav_contact": "Contact", "menu": "Menu", "close": "Close",
+  "nav_projects": "Projects", "nav_contact": "Contact", "menu": "Menu", "close": "Close",
   "tagline": "design, ideas and good lists",
   "lead": "I make websites, libraries, guides, quizzes and books. All cut, pasted and published by hand, from Brisbane to the world.",
   "drag_hint": "go on, drag the stickers",
   "cats_title": "Pick a pile",
   "cats_note": "every sheet is a category",
-  "featured_title": "The favourites",
-  "featured_note": "a few house favourites",
   "projects_title": "All projects",
   "projects_note": "cut them by topic, type or skill",
   "loading": "Cutting and pasting",
@@ -467,16 +463,6 @@ UI["en"].update({
   "invite_note": "the door's always open",
   "visit": "Visit",
 })
-
-# Destaques em polaroide: (categoria, nome em português). Troque à vontade.
-FEATURED = [
-  ("cur", "BiblioVerse"),
-  ("pens", "Guia de Argumentação Pelos Animais"),
-  ("inter", "Brisbane Vegan Guide"),
-  ("pens", "Sentience and Ethics (Senciência e Ética)"),
-  ("out", "Tipos de Rock"),
-  ("ia", "Timeline da IA"),
-]
 
 # Categorias com fundo escuro (texto claro)
 LIGHT_TEXT = {"ia", "esp", "out"}
@@ -623,8 +609,12 @@ html.is-loading .loader{display:grid}
 .drag-hint::before{content:"↖ "}
 
 /* Fita em movimento */
-.ticker{position:relative;z-index:4;margin:0 -2vw;background:var(--yellow);border-block:2px solid var(--ink);transform:rotate(-1.6deg);overflow:hidden;box-shadow:var(--shadow)}
-.ticker.alt{background:var(--tape);transform:rotate(1.2deg);margin-top:-2px;z-index:3}
+.ticker{position:relative;z-index:4;margin:0 -6px;transform:rotate(-1.6deg);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.05)),rgba(255,225,74,.88);
+  filter:drop-shadow(0 2px 3px rgba(20,20,20,.16));
+  clip-path:polygon(0 4%,1.2% 0,98.6% 3%,100% 0,99.2% 26%,100% 50%,98.9% 74%,100% 100%,1.4% 97%,0 100%,.8% 72%,0 47%,1% 24%)}
+.ticker.alt{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.05)),var(--tape);transform:rotate(1.2deg);margin-top:-6px;z-index:3;
+  clip-path:polygon(0 0,1.5% 5%,99% 0,100% 3%,99.1% 30%,100% 55%,99% 80%,99.6% 100%,1% 96%,0 100%,1.1% 68%,0 44%,.9% 20%)}
 .ticker-track{display:flex;width:max-content}
 .ticker-track span{display:inline-flex;align-items:center;gap:22px;padding:14px 11px;font:900 clamp(18px,2.4vw,28px)/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase}
 .ticker-track span::after{content:"✂";font-weight:400;font-size:.8em}
@@ -655,21 +645,6 @@ html.is-loading .loader{display:grid}
 .sheet-tile small{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
 .sheet-tile small span{font:400 22px/1 var(--font-serif);font-style:italic}
 .sheet-tile .tape{top:-11px;left:50%;margin-left:-43px;transform:rotate(calc(var(--rot) * -2))}
-
-/* Polaroides */
-.polaroids{list-style:none;margin:0;padding:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 28px}
-.polaroid{position:relative;display:block;background:var(--sheet);padding:12px 12px 16px;text-decoration:none;box-shadow:var(--shadow);transform:rotate(var(--rot));transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
-.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
-.polaroid .photo{aspect-ratio:1/.9;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:space-between;padding:16px;overflow:hidden;position:relative}
-.polaroid .photo b{font:900 clamp(22px,2.2vw,28px)/.98 var(--font-display);letter-spacing:-.04em;position:relative;z-index:1}
-.polaroid .photo i{font:400 17px/1.25 var(--font-serif);font-style:italic;position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px}
-.polaroid .photo::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-22%;bottom:-30%;background:rgba(255,255,255,.22);box-shadow:-40px -40px 0 -10px rgba(20,20,20,.06)}
-.polaroid .cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 4px 0;font:400 19px/1.1 var(--font-serif);font-style:italic}
-.polaroid .cap span{font:700 12px/1 var(--font-body);font-style:normal;letter-spacing:.04em;color:var(--muted)}
-.polaroid .tape{top:-12px;left:50%;margin-left:-43px;transform:rotate(calc(var(--rot) * -3))}
-.throw{opacity:0;transform:translate(var(--tx,0),60px) rotate(calc(var(--rot) * 4)) scale(.9)}
-.throw.in{opacity:1;transform:rotate(var(--rot));transition:opacity .5s,transform .7s cubic-bezier(.2,1.25,.4,1);transition-delay:calc(var(--i) * 80ms)}
-.throw.in:hover{transform:rotate(0) scale(1.04);transition-delay:0s}
 
 /* Ferramentas: busca, tipos e categorias */
 .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
@@ -771,8 +746,7 @@ footer a{color:#fff}
   .invite .sticker{display:none}
 }
 @media (max-width:520px){
-  .grid,.polaroids{grid-template-columns:1fr}
-  .polaroid .photo{aspect-ratio:auto;min-height:190px}
+  .grid{grid-template-columns:1fr}
   .sheets{grid-template-columns:1fr 1fr;gap:18px 14px}
   .sheet-tile{min-height:132px;padding:18px 14px 14px}
   .sheet-tile b{font-size:20px}
@@ -783,8 +757,7 @@ footer a{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .cut,.reveal,.throw{opacity:1!important;transform:none!important}
-  .throw{transform:rotate(var(--rot))!important}
+  .cut,.reveal{opacity:1!important;transform:none!important}
 }
 """.replace("__TORN_BOTTOM__", TORN_BOTTOM).replace("__TORN_TOP__", TORN_TOP)
 
@@ -863,7 +836,7 @@ JS = r"""
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
     es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  document.querySelectorAll(".reveal, .throw").forEach(function(el){ if(io && !reduce) io.observe(el); else el.classList.add("in"); });
+  document.querySelectorAll(".reveal").forEach(function(el){ if(io && !reduce) io.observe(el); else el.classList.add("in"); });
 
   // Adesivos que dá para arrastar (descolar e colar de novo)
   document.querySelectorAll(".stat").forEach(function(s){
@@ -1053,18 +1026,6 @@ def render_body(lang, links):
         f'<i class="tape" aria-hidden="true"></i><b>{e(c[lang][0])}</b><small>{e(u["project_many"])}<span>{len(ordered(c["id"]))}</span></small></a></li>'
         for i, c in enumerate(cats))
 
-    pols = []
-    for i, (cid, pname) in enumerate(FEATURED):
-        p = next((x for x in PROJECTS if x["cat"] == cid and x["name"][0] == pname), None)
-        if not p: continue
-        link = link_of(p, k)
-        if not link: continue
-        cname = next(c for c in CATEGORIES if c["id"] == cid)[lang]
-        pols.append(
-          f'<li><a class="polaroid throw" href="{e(link)}" target="_blank" rel="noopener" style="{cat_style(cid)};--rot:{ROTS[(i * 3) % len(ROTS)]}deg;--i:{i};--tx:{(i % 3 - 1) * 40}px">'
-          f'<i class="tape" aria-hidden="true"></i><span class="photo"><b>{e(p["name"][k])}</b><i>{e(p["desc"][k])}</i></span>'
-          f'<span class="cap">{e(cname[1] or cname[0])}<span>{e(u["visit"])} ↗</span></span></a></li>')
-
     chips = f'<button type="button" data-f="all" aria-pressed="true">{e(u["all"])}</button>' + "".join(
         f'<button type="button" data-f="{c["id"]}" aria-pressed="false" aria-controls="{c["id"]}" style="--dot:var({c["color"]})"'
         + (f' title="{e(c[lang][0])}"' if c[lang][1] else "")
@@ -1092,7 +1053,6 @@ def render_body(lang, links):
   <a class="logo" href="#top"><img src="{links["img"]}avatar.webp" alt="" width="38" height="38">Julio Cesar Prava</a>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">{e(u["menu"])}</button>
   <ul class="nav-links" id="nav-links">
-    <li><a class="lnk" href="#destaques">{e(u["nav_featured"])}</a></li>
     <li><a class="lnk" href="#todos">{e(u["nav_projects"])}</a></li>
     <li><a class="lnk" href="#contato">{e(u["nav_contact"])}</a></li>
     <li>{lang_nav}</li>
@@ -1122,11 +1082,6 @@ def render_body(lang, links):
 <section class="block" aria-labelledby="h-cats"><div class="wrap">
   <div class="block-head"><h2 id="h-cats">{e(u["cats_title"])}</h2><span class="note">{e(u["cats_note"])}</span></div>
   <ul class="sheets" id="atalhos" aria-label="{e(u["shortcuts"])}">{tiles}</ul>
-</div></section>
-
-<section class="block" id="destaques" aria-labelledby="h-feat"><div class="wrap">
-  <div class="block-head"><h2 id="h-feat">{e(u["featured_title"])}</h2><span class="note">{e(u["featured_note"])}</span></div>
-  <ul class="polaroids">{"".join(pols)}</ul>
 </div></section>
 
 <section class="block" id="todos" aria-labelledby="h-all"><div class="wrap">
@@ -1175,7 +1130,7 @@ ICONS = '''<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">'''
 
-NOSCRIPT = '<noscript><style>.caret,.filter,.kinds,.search,.loader{display:none!important}.reveal,.throw,.cut{opacity:1!important;transform:none!important}</style></noscript>'
+NOSCRIPT = '<noscript><style>.caret,.filter,.kinds,.search,.loader{display:none!important}.reveal,.cut{opacity:1!important;transform:none!important}</style></noscript>'
 
 FONTS = '''<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
