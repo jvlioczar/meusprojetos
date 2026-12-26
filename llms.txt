@@ -1,0 +1,98 @@
+# Julio Cesar Prava
+
+> Portfolio of Julio Cesar Prava, a Brazilian graphic designer in Brisbane: design, AI, study abroad, critical thinking, ethics, books, curation, guides and sport.
+
+- [English](https://meusprojetos.biblioverse.org/en/)
+- [Português](https://meusprojetos.biblioverse.org/)
+
+## Design
+
+- [Design Library](https://biblioverse.org/design/): A directory of handy sites and tools for designers.
+- [Brazuca Design](https://brazuca.design.blog): A graphic design blog by a Brazilian designer.
+- [Posters](https://posteres.tumblr.com): Inspiration for event posters.
+- [Photography Library](https://biblioverse.org/photography/): Resources, apps and references for photography.
+- [Print Media Library](https://biblioverse.org/print/): Magazines, newspapers, printers and the world of print.
+- [Art Library](https://biblioverse.org/art/): Concepts, techniques, materials, movements, artists and museums.
+
+## Study Abroad & Languages
+
+- [Brazilians in Australia](https://brasileirosnaaustralia.biblioverse.org/en/): Creators, agencies, apps and an arrival guide for anyone moving to Australia.
+- [Australia For Everyone](https://australiaparatodos.wordpress.com): Content about Australia for a Brazilian audience.
+- [Brazil vs Australia](https://brasilvsaustralia.biblioverse.org/en/): An interactive infographic comparing both countries using official data.
+- [G'day Julio](https://instagram.com/gdayjulio): Tips, reflections and a laugh or two about studying, working and living in Australia.
+- [Language Library](https://biblioverse.org/language/): Apps, channels and methods for learning languages.
+- [Travel Library](https://biblioverse.org/travel/): Tools for planning trips and study abroad.
+- [Australian Culture](https://australianculture.biblioverse.org): A journey to understand Australia and Australians.
+- [Brazilian Culture](https://brazilianculture.biblioverse.org): A journey to understand Brazil and Brazilians.
+- [Brisbane Vegan Guide](https://brisbaneveganguide.com): Vegan restaurants and groups around Brisbane.
+- [Brisbanised](https://brisbanised.com): The encyclopedia and guide to Brisbane: what to know, do and live in the city.
+
+## Artificial Intelligence
+
+- [AI Library](https://biblioverse.org/ai/): The top AI tools, sorted by what they do.
+- [AI History Timeline](https://aihistory.biblioverse.org): An interactive timeline of the big milestones in AI history.
+- [Curated AI](https://curatedai.biblioverse.org): A catalogue of the best AI-assisted projects, curated by humans.
+- [Website Checkup](https://github.com/jvlioczar/website-checkup): A Claude Code agent that audits websites before and after launch, with a 97-item checklist and a prioritised report.
+
+## Critical Thinking
+
+- [Moral Outlook Test](https://ethicstest.biblioverse.org): A bilingual quiz that maps your ethical and moral outlook.
+- [Philosophical Check-up](https://coherencetest.biblioverse.org): A quiz on logical consistency and the gaps between beliefs and actions.
+- [Novo Iluminismo](https://medium.com/novo-iluminismo): A Medium publication on critical thinking and moral reasoning (in Portuguese).
+- [Veganismo-S](https://medium.com/veganismo-s): A Medium publication on evidence-based veganism (in Portuguese).
+- [Rationality Library](https://biblioverse.org/thinking/): Books and resources on critical thinking and cognitive biases.
+- [Philosophy Library](https://biblioverse.org/philosophy/): Schools of thought, thinkers and key references in philosophy.
+- [Politics for Beginners](https://politicaparainiciantes.biblioverse.org): Political ideas and concepts explained for people just starting out (in Portuguese).
+- [Ethics for Beginners](https://eticaparainiciantes.biblioverse.org): A three-level ethics guide: theories, the moral circle, metaethics, animal ethics, dilemmas and philosophers (in Portuguese).
+- [Conspiracy Library](https://biblioverse.org/conspiracy/): Conspiracy theories, pseudoscience and false beliefs, and how to debunk them.
+- [For the Animals: An Argument Guide](https://fortheanimals.biblioverse.org): Every objection deserves a good answer: more than 300 arguments against veganism, in their strongest form, with what they get right, where they fail and how to answer.
+- [For the Humans: An Argument Guide](https://forthehumans.biblioverse.org): Every objection to human emancipation deserves to be taken seriously: 210+ arguments against equal consideration between people, in their strongest form, with what they get right and where they fail.
+- [Sentience and Ethics (Senciência e Ética)](https://sentienceandethics.org): A website-book of the 12-volume collection on animal ethics, with the full text, lessons, quizzes and tools.
+- [Science for Beginners](https://cienciaparainiciantes.biblioverse.org): A three-level science guide: the scientific method, evidence, pseudoscience and the philosophy of science (in Portuguese).
+
+## Books
+
+- [Guia de Argumentação Pelos Animais](https://pelosanimais.biblioverse.org/livro/guia-de-argumentacao-pelos-animais.pdf): The book of the guide: more than 290 objections to veganism, in their strongest form, with what they get right, where they fail and how to answer (in Portuguese).
+
+## Curation
+
+- [BiblioVerse](https://biblioverse.org): The library of everything: a hub of themed libraries curated by real people.
+- [Social Media Library](https://biblioverse.org/social/): Platforms, tools and resources for creators.
+- [Lists Library](https://biblioverse.org/list/): The best lists and rankings, all in one place.
+
+## Guides & Directories
+
+- [Ethical Food Guide](https://ethicalfood.biblioverse.org): A directory and map of 2,300+ alternative protein companies in 71 countries.
+- [Anti-Scam Library](https://biblioverse.org/antiscam/): How to spot, check, report and protect yourself from scams and fraud.
+
+## Tributes
+
+- [Arli Prado](https://arliprado.com.br): A memorial for my mum.
+
+## Sport
+
+- [GOATs](https://goat.biblioverse.org/en/): Who's the greatest athlete of all time in 300+ sports, with sources.
+- [Lendas do Futebol Brasileiro](https://lendasdofutebolbrasileiro.biblioverse.org): All-time line-ups for Brazil's national team and 74 Brazilian clubs (in Portuguese).
+- [The World's Biggest Football Clubs](https://biggestclubs.biblioverse.org/en/): 383 clubs from 16 countries ranked by world, continental and national titles.
+- [Brazil on Top of the World](https://brasilnotopodomundo.biblioverse.org): More than 1,200 world titles won by Brazil, from World Cups to major awards, each with a source (in Portuguese).
+- [FPS Hall of Fame](https://fpshalloffame.biblioverse.org): World titles, MVPs, best of the year and teams in Counter-Strike, Valorant, Rainbow Six, Call of Duty and Overwatch, with a source for every number.
+- [Esports Library](https://biblioverse.org/esports/): Competitive games, tournaments, teams, legends, news and streams.
+- [Valorant Spikers](https://www.facebook.com/groups/spikers.org): A Brazilian community group for Riot Games' FPS, Valorant.
+
+## Other
+
+- [IV](https://inkvillains.tumblr.com): A Tumblr of alternative aesthetics.
+- [BBIE](https://blackbeautyiseverywhere.tumblr.com): A Tumblr celebrating Black beauty everywhere.
+- [Coding Library](https://biblioverse.org/code/): Languages, courses and tools for learning to code.
+- [Gaming Library](https://biblioverse.org/games/): Platforms, games and all things gaming.
+- [Music Library](https://biblioverse.org/music/): Apps, genres, record labels and music fundamentals.
+- [Types of Rock](https://typesofrock.biblioverse.org): The theory of evolution applied to rock: 97 genres on an interactive tree.
+- [Brazilian Music](https://brazilianmusic.biblioverse.org): The catalogue of Brazilian music: 160+ genres, 2,500+ artists, 1,700+ songs and 350+ albums.
+- [The Love Theory](https://lovetheory.biblioverse.org): A map of how we love: 18 properties of love, tests for couples and for yourself, and a glossary.
+- [History Library](https://biblioverse.org/history/): Periods, civilisations, events, Brazilian history, historians and museums.
+- [True Crime Library](https://biblioverse.org/truecrime/): Real crimes, accidents and disasters, and how to prevent and report them.
+- [Awards Library](https://biblioverse.org/awards/): The most important awards in the world and in Brazil, from film and music to science and sports.
+- [Data Library](https://biblioverse.org/data/): Data sources, visualisation and analysis.
+- [Web3 Library](https://biblioverse.org/web3/): Blockchain, wallets and the decentralised ecosystem.
+- [Organisation Library](https://biblioverse.org/management/): Apps and methods for productivity and management.
+- [Jobs Library](https://biblioverse.org/job/): Job boards, resumes and career tips.

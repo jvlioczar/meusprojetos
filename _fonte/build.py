@@ -15,7 +15,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://meusprojetos.biblioverse.org"
-LAST_UPDATED = date(2026, 12, 21)
+LAST_UPDATED = date(2026, 12, 27)
 
 # ------------------------------------------------------------------
 # TEXTOS DA INTERFACE
@@ -24,7 +24,7 @@ UI = {
   "pt": {
     "html_lang": "pt-BR", "og_locale": "pt_BR",
     "seo_title": "Julio Cesar Prava · Projetos de design, IA e intercâmbio",
-    "seo_desc": "Portfólio de Julio Cesar Prava, designer gráfico brasileiro em Brisbane: projetos de design, IA, intercâmbio, pensamento crítico, ética, livros, curadoria, guias e esportes.",
+    "seo_desc": "Portfólio de Julio Cesar Prava, designer gráfico brasileiro em Brisbane: projetos de design, IA, intercâmbio, ética, livros, guias e esportes.",
     "skip": "Pular para os projetos",
     "lang_label": "Idioma",
     "hello": "G'day, eu sou",
@@ -185,15 +185,15 @@ PROJECTS = [
   # IA
   P("ia", ("Biblioteca de IAs", "AI Library"), "https://biblioverse.org/ai/",
     ("As principais ferramentas de inteligência artificial, organizadas por uso.", "The top AI tools, sorted by what they do.")),
-  P("ia", ("Timeline da IA", "AI Timeline"), "https://aihistory.biblioverse.org",
+  P("ia", ("Linha do Tempo da História da IA", "AI History Timeline"), ("https://aihistory.biblioverse.org/pt/", "https://aihistory.biblioverse.org"),
     ("Linha do tempo interativa com os marcos da história da IA.", "An interactive timeline of the big milestones in AI history.")),
-  P("ia", ("Curated AI", "Curated AI"), "https://curatedai.biblioverse.org",
+  P("ia", ("Curated AI", "Curated AI"), ("https://curatedai.biblioverse.org/pt/", "https://curatedai.biblioverse.org"),
     ("Catálogo dos melhores projetos feitos com IA e curados por humanos.", "A catalogue of the best AI-assisted projects, curated by humans.")),
   P("ia", ("Website Checkup", "Website Checkup"), "https://github.com/jvlioczar/website-checkup",
     ("Agente para o Claude Code que audita sites antes e depois do lançamento, com um checklist de 97 itens e um relatório priorizado.", "A Claude Code agent that audits websites before and after launch, with a 97-item checklist and a prioritised report.")),
 
   # Intercâmbio e Idiomas
-  P("inter", ("Brasileiros na Austrália", "Brazilians in Australia"), "https://brasileirosnaaustralia.biblioverse.org",
+  P("inter", ("Brasileiros na Austrália", "Brazilians in Australia"), ("https://brasileirosnaaustralia.biblioverse.org", "https://brasileirosnaaustralia.biblioverse.org/en/"),
     ("Criadores, agências, apps e guia de chegada para quem vem para a Austrália.", "Creators, agencies, apps and an arrival guide for anyone moving to Australia.")),
   P("inter", ("Austrália Para Todos", "Australia For Everyone"), "https://australiaparatodos.wordpress.com",
     ("Conteúdo sobre a Austrália para o público brasileiro.", "Content about Australia for a Brazilian audience.")),
@@ -205,15 +205,15 @@ PROJECTS = [
     ("Apps, canais e métodos para aprender idiomas.", "Apps, channels and methods for learning languages.")),
   P("inter", ("Biblioteca de Viagem", "Travel Library"), "https://biblioverse.org/travel/",
     ("Ferramentas para planejar viagens e intercâmbio.", "Tools for planning trips and study abroad.")),
-  P("inter", ("Cultura Australiana", "Australian Culture"), "https://australianculture.biblioverse.org",
+  P("inter", ("Cultura Australiana", "Australian Culture"), ("https://australianculture.biblioverse.org/pt/", "https://australianculture.biblioverse.org"),
     ("Uma jornada para entender a Austrália e os australianos.", "A journey to understand Australia and Australians.")),
-  P("inter", ("Cultura Brasileira", "Brazilian Culture"), "https://brazilianculture.biblioverse.org",
+  P("inter", ("Cultura Brasileira", "Brazilian Culture"), ("https://brazilianculture.biblioverse.org/pt/", "https://brazilianculture.biblioverse.org"),
     ("Uma jornada para entender o Brasil e os brasileiros.", "A journey to understand Brazil and Brazilians.")),
 
   # Pensamento crítico
   P("pens", ("Teste de Visão Moral", "Moral Outlook Test"), "https://ethicstest.biblioverse.org",
     ("Teste bilíngue que mapeia sua visão ética e moral.", "A bilingual quiz that maps your ethical and moral outlook.")),
-  P("pens", ("Teste de Coerência", "Coherence Test"), "https://coherencetest.biblioverse.org",
+  P("pens", ("Check-up Filosófico", "Philosophical Check-up"), "https://coherencetest.biblioverse.org",
     ("Teste sobre coerência lógica e contradições entre crenças e ações.", "A quiz on logical consistency and the gaps between beliefs and actions.")),
   P("pens", ("Novo Iluminismo", "Novo Iluminismo"), "https://medium.com/novo-iluminismo",
     ("Publicação no Medium sobre pensamento crítico e racionalidade moral.", "A Medium publication on critical thinking and moral reasoning (in Portuguese).")),
@@ -224,15 +224,15 @@ PROJECTS = [
   P("pens", ("Biblioteca de Filosofia", "Philosophy Library"), "https://biblioverse.org/philosophy/",
     ("Correntes, autores e referências da filosofia.", "Schools of thought, thinkers and key references in philosophy.")),
   P("pens", ("Política Para Iniciantes", "Politics for Beginners"), "https://politicaparainiciantes.biblioverse.org",
-    ("Conceitos e ideias políticas explicados para quem está começando.", "Political ideas and concepts explained for people just starting out.")),
+    ("Conceitos e ideias políticas explicados para quem está começando.", "Political ideas and concepts explained for people just starting out (in Portuguese).")),
   P("pens", ("Ética Para Iniciantes", "Ethics for Beginners"), "https://eticaparainiciantes.biblioverse.org",
     ("Guia de ética em três níveis: teorias, círculo moral, metaética, ética animal, dilemas e filósofos.", "A three-level ethics guide: theories, the moral circle, metaethics, animal ethics, dilemmas and philosophers (in Portuguese).")),
   P("pens", ("Biblioteca de Conspirações", "Conspiracy Library"), "https://biblioverse.org/conspiracy/",
     ("Teorias da conspiração, pseudociências e crenças falsas, e como desmenti-las.", "Conspiracy theories, pseudoscience and false beliefs, and how to debunk them.")),
   P("pens", ("Guia de Argumentação Pelos Animais", "For the Animals: An Argument Guide"), ("https://pelosanimais.biblioverse.org", "https://fortheanimals.biblioverse.org"),
     ("Toda objeção merece uma boa resposta: mais de 300 argumentos contra o veganismo, na versão mais forte, com o que acertam, onde falham e como responder.", "Every objection deserves a good answer: more than 300 arguments against veganism, in their strongest form, with what they get right, where they fail and how to answer.")),
-  P("pens", ("Guia de Argumentação Pelos Humanos", "Guia de Argumentação Pelos Humanos"), None,
-    ("Toda objeção à emancipação humana merece ser levada a sério: +210 argumentos contra a igual consideração entre as pessoas, na versão mais forte, com o que acertam e onde falham.", "Every objection to human emancipation deserves to be taken seriously: 210+ arguments against equal consideration between people, in their strongest form, with what they get right and where they fail (in Portuguese)."), "wip"),
+  P("pens", ("Guia de Argumentação Pelos Humanos", "For the Humans: An Argument Guide"), ("https://peloshumanos.biblioverse.org", "https://forthehumans.biblioverse.org"),
+    ("Toda objeção à emancipação humana merece ser levada a sério: +210 argumentos contra a igual consideração entre as pessoas, na versão mais forte, com o que acertam e onde falham.", "Every objection to human emancipation deserves to be taken seriously: 210+ arguments against equal consideration between people, in their strongest form, with what they get right and where they fail.")),
   P("pens", ("Sentience and Ethics (Senciência e Ética)", "Sentience and Ethics (Senciência e Ética)"), "https://sentienceandethics.org",
     ("Site-livro da coleção Uma Jornada pela Ética Animal, em 12 volumes, com o texto completo, lições, testes e ferramentas.", "A website-book of the 12-volume collection on animal ethics, with the full text, lessons, quizzes and tools.")),
   P("pens", ("Ciência Para Iniciantes", "Science for Beginners"), "https://cienciaparainiciantes.biblioverse.org",
@@ -263,9 +263,10 @@ PROJECTS = [
     ("Enciclopédia e guia de Brisbane: o que saber, fazer e viver na cidade.", "The encyclopedia and guide to Brisbane: what to know, do and live in the city.")),
   P("inter", ("Brasileiros em Brisbane", "Brazilians in Brisbane"), None,
     ("Diretório para estudantes de intercâmbio e imigrantes em Brisbane.", "A directory for international students and migrants in Brisbane."), "wip"),
+  # quando abrir: trocar None por "https://brissyopshops.com.au" e tirar o "wip"
   P("inter", ("Brissy Op Shops", "Brissy Op Shops"), None,
     ("Guia dos brechós (op shops) de Brisbane, com mapa, horários e dicas.", "Your guide to Brisbane's op shops, with a map, opening hours and tips."), "wip"),
-  P("guia", ("Guia de Alimentos Éticos", "Ethical Food Guide"), "https://ethicalfood.biblioverse.org",
+  P("guia", ("Guia de Alimentos Éticos", "Ethical Food Guide"), ("https://ethicalfood.biblioverse.org/pt/", "https://ethicalfood.biblioverse.org"),
     ("Diretório e mapa de mais de 2.300 empresas de proteína alternativa em 71 países.", "A directory and map of 2,300+ alternative protein companies in 71 countries.")),
   P("guia", ("Biblioteca Antigolpe", "Anti-Scam Library"), "https://biblioverse.org/antiscam/",
     ("Como identificar, verificar, denunciar e se proteger de golpes e fraudes.", "How to spot, check, report and protect yourself from scams and fraud."), tags=[T["safety"]]),
@@ -279,11 +280,11 @@ PROJECTS = [
     ("Tumblr de estética alternativa.", "A Tumblr of alternative aesthetics."), tags=[T["altaes"]]),
   P("out", ("BBIE", "BBIE"), "https://blackbeautyiseverywhere.tumblr.com",
     ("Tumblr que celebra a beleza negra em todo lugar.", "A Tumblr celebrating Black beauty everywhere."), tags=[T["aes"]]),
-  P("esp", ("GOATs", "GOATs"), "https://goat.biblioverse.org",
-    ("Quem é o maior atleta de todos os tempos em mais de 300 modalidades, com fontes.", "Who's the greatest athlete of all time in 300+ sports, with sources (in Portuguese).")),
+  P("esp", ("GOATs", "GOATs"), ("https://goat.biblioverse.org", "https://goat.biblioverse.org/en/"),
+    ("Quem é o maior atleta de todos os tempos em mais de 300 modalidades, com fontes.", "Who's the greatest athlete of all time in 300+ sports, with sources.")),
   P("esp", ("Lendas do Futebol Brasileiro", "Lendas do Futebol Brasileiro"), "https://lendasdofutebolbrasileiro.biblioverse.org",
     ("As seleções de todos os tempos da Seleção Brasileira e de 74 clubes do Brasil.", "All-time line-ups for Brazil's national team and 74 Brazilian clubs (in Portuguese)."), tags=[T["football"]]),
-  P("esp", ("Os Maiores Clubes do Futebol Mundial", "The World's Biggest Football Clubs"), "https://biggestclubs.biblioverse.org",
+  P("esp", ("Os Maiores Clubes do Futebol Mundial", "The World's Biggest Football Clubs"), ("https://biggestclubs.biblioverse.org", "https://biggestclubs.biblioverse.org/en/"),
     ("383 clubes de 16 países ranqueados por títulos mundiais, continentais e nacionais.", "383 clubs from 16 countries ranked by world, continental and national titles."), tags=[T["football"]]),
   P("esp", ("Brasil no Topo do Mundo", "Brazil on Top of the World"), "https://brasilnotopodomundo.biblioverse.org",
     ("Mais de 1.200 títulos mundiais do Brasil, das Copas do Mundo aos grandes prêmios, com fonte para cada um.", "More than 1,200 world titles won by Brazil, from World Cups to major awards, each with a source (in Portuguese).")),
@@ -299,9 +300,9 @@ PROJECTS = [
     ("Plataformas, jogos e o universo dos games.", "Platforms, games and all things gaming."), tags=[T["games"]]),
   P("out", ("Biblioteca de Música", "Music Library"), "https://biblioverse.org/music/",
     ("Apps, gêneros, gravadoras e conceitos fundamentais da música.", "Apps, genres, record labels and music fundamentals."), None, [T["music"]]),
-  P("out", ("Tipos de Rock", "Types of Rock"), "https://typesofrock.biblioverse.org",
+  P("out", ("Tipos de Rock", "Types of Rock"), ("https://typesofrock.biblioverse.org/pt/", "https://typesofrock.biblioverse.org"),
     ("A teoria da evolução aplicada ao rock: 97 gêneros numa árvore interativa.", "The theory of evolution applied to rock: 97 genres on an interactive tree."), tags=[T["music"]]),
-  P("out", ("Música Brasileira", "Brazilian Music"), "https://brazilianmusic.biblioverse.org",
+  P("out", ("Música Brasileira", "Brazilian Music"), ("https://brazilianmusic.biblioverse.org/pt/", "https://brazilianmusic.biblioverse.org"),
     ("O catálogo da música brasileira: +160 gêneros, +2.500 artistas, +1.700 músicas e +350 álbuns.", "The catalogue of Brazilian music: 160+ genres, 2,500+ artists, 1,700+ songs and 350+ albums."), tags=[T["music"]]),
   P("out", ("The Love Theory", "The Love Theory"), ("https://lovetheory.biblioverse.org/pt/", "https://lovetheory.biblioverse.org"),
     ("Um mapa de como amamos: 18 propriedades do amor, testes a dois e sozinho e um glossário.", "A map of how we love: 18 properties of love, tests for couples and for yourself, and a glossary."), tags=[T["rel"]]),
@@ -364,7 +365,7 @@ SKILLS = {
   ("design", "Biblioteca de Mídia Impressa"): LIB,
   ("design", "Biblioteca de Arte"): LIB,
   ("ia", "Biblioteca de IAs"): LIB,
-  ("ia", "Timeline da IA"): ["pesquisa", "dados", "uxui", "web"],
+  ("ia", "Linha do Tempo da História da IA"): ["pesquisa", "dados", "uxui", "web"],
   ("ia", "Curated AI"): CAT,
   ("ia", "Website Checkup"): ["web", "pesquisa", "escrita"],
   ("inter", "Brasileiros na Austrália"): ["curadoria", "pesquisa", "escrita", "uxui", "web"],
@@ -380,7 +381,7 @@ SKILLS = {
   ("inter", "Brasileiros em Brisbane"): ["curadoria", "pesquisa"],
   ("inter", "Brissy Op Shops"): ["curadoria", "pesquisa", "uxui", "web"],
   ("pens", "Teste de Visão Moral"): ["escrita", "pesquisa", "uxui", "web"],
-  ("pens", "Teste de Coerência"): ["escrita", "pesquisa", "uxui", "web"],
+  ("pens", "Check-up Filosófico"): ["escrita", "pesquisa", "uxui", "web"],
   ("pens", "Novo Iluminismo"): ["blogging", "escrita"],
   ("pens", "Veganismo-S"): ["blogging", "escrita"],
   ("pens", "Biblioteca de Racionalidade"): LIB,
@@ -389,7 +390,7 @@ SKILLS = {
   ("pens", "Ética Para Iniciantes"): GUIA,
   ("pens", "Biblioteca de Conspirações"): LIB,
   ("pens", "Guia de Argumentação Pelos Animais"): GUIA + ["traducao"],
-  ("pens", "Guia de Argumentação Pelos Humanos"): GUIA,
+  ("pens", "Guia de Argumentação Pelos Humanos"): GUIA + ["traducao"],
   ("pens", "Sentience and Ethics (Senciência e Ética)"): ["pesquisa", "escrita", "traducao", "uxui", "web"],
   ("pens", "Ciência Para Iniciantes"): GUIA,
   ("livro", "Meu Mundo em Listas"): ["criativa", "editorial"],
@@ -496,15 +497,20 @@ TORN_SMALL = torn("bottom", teeth=24, depth=.9, seed=5)
 # ------------------------------------------------------------------
 CSS = r"""
 /* Visual: colagem em papel (papel quente, fita crepe, adesivos recortados), tipografia Satoshi + Instrument Serif. */
+/* Fontes reserva com a largura e a altura das originais: a página não se mexe quando as fontes chegam. */
+@font-face{font-family:"Satoshi Reserva";font-weight:500;src:local("Arial"),local("ArialMT");size-adjust:101%;ascent-override:100%;descent-override:23.8%;line-gap-override:0%}
+@font-face{font-family:"Satoshi Reserva";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:96.9%;ascent-override:104.2%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Satoshi Reserva";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:100.3%;ascent-override:100.7%;descent-override:23.9%;line-gap-override:0%}
+@font-face{font-family:"Instrument Reserva";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:78.4%;ascent-override:126.2%;descent-override:39.5%;line-gap-override:0%}
 :root{
   color-scheme:light;
   --paper:#F1EFE8; --sheet:#FFFDF8; --ink:#141414; --muted:#55524B; --line:#D8D3C6;
   --cobalt:#2F3DFF; --tomato:#FF5317; --yellow:#FFE14A; --kraft:#D9C3A0; --tape:rgba(217,195,160,.82);
   --c-design:#FF5317; --c-ia:#2F3DFF; --c-inter:#35C17E; --c-pens:#FF8CC2; --c-livro:#D9C3A0; --c-cur:#FFE14A;
   --c-guia:#86CDF7; --c-hom:#C7B5F5; --c-esp:#0B7A63; --c-out:#141414; --c-dev:#BDB6A6; --c-yellow:#FFE14A;
-  --font-display:"Satoshi","Helvetica Neue",Arial,system-ui,sans-serif;
-  --font-body:"Satoshi","Helvetica Neue",Arial,system-ui,sans-serif;
-  --font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --font-display:"Satoshi","Satoshi Reserva","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-body:"Satoshi","Satoshi Reserva","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-serif:"Instrument Serif","Instrument Reserva",Georgia,"Times New Roman",serif;
   --shadow:0 1px 0 rgba(20,20,20,.06),0 10px 24px -12px rgba(20,20,20,.35);
   --r:6px; --pill:999px;
 }
@@ -515,7 +521,7 @@ img{max-width:100%}
 body{
   margin:0; background:var(--paper); color:var(--ink);
   font-family:var(--font-body); font-size:16px; line-height:1.55; font-weight:500;
-  overflow-x:hidden;
+  overflow-x:clip; /* hidden aqui solta o menu e os filtros fixos */
   background-image:radial-gradient(rgba(20,20,20,.045) 1px,transparent 1px);
   background-size:22px 22px;
 }
@@ -546,8 +552,10 @@ html.is-loading .loader{display:grid}
 .loader-inner{display:flex;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;justify-content:center;padding:24px}
 
 /* Navegação fixa */
-.nav{position:sticky;top:0;z-index:40;padding:12px 0;transition:background .25s,box-shadow .25s}
-.nav.scrolled{background:rgba(241,239,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav{position:sticky;top:0;z-index:40;padding:12px 0}
+/* o desfoque fica no ::before: no próprio .nav ele prenderia o menu do celular dentro da barra */
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:rgba(241,239,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav.scrolled::before{opacity:1}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{font:900 20px/1 var(--font-display);letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .logo img{display:block;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--yellow);border:2px solid var(--ink);box-shadow:0 0 0 3px var(--sheet)}
@@ -563,8 +571,8 @@ html.is-loading .loader{display:grid}
 @media (max-width:760px){
   .menu-btn{display:inline-block}
   .nav-links{position:fixed;inset:0;z-index:50;background:var(--cobalt);color:#fff;flex-direction:column;justify-content:center;gap:14px;
-    transform:translateY(-102%);transition:transform .5s cubic-bezier(.7,0,.2,1);clip-path:__TORN_BOTTOM__;padding-bottom:4vw}
-  .nav-links.open{transform:none}
+    transform:translateY(-102%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;clip-path:__TORN_BOTTOM__;padding-bottom:4vw}
+  .nav-links.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s}
   .nav-links a.lnk{font:900 clamp(34px,10vw,56px)/1.1 var(--font-display);letter-spacing:-.03em}
   .nav-links a.lnk:hover{background:none;color:var(--yellow)}
   .nav-links .lang{margin-top:18px}
@@ -618,7 +626,8 @@ html.is-loading .loader{display:grid}
   clip-path:polygon(0 4%,1.2% 0,98.6% 3%,100% 0,99.2% 26%,100% 50%,98.9% 74%,100% 100%,1.4% 97%,0 100%,.8% 72%,0 47%,1% 24%)}
 .ticker.alt{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.05)),var(--tape);transform:rotate(1.2deg);margin-top:-6px;z-index:3;
   clip-path:polygon(0 0,1.5% 5%,99% 0,100% 3%,99.1% 30%,100% 55%,99% 80%,99.6% 100%,1% 96%,0 100%,1.1% 68%,0 44%,.9% 20%)}
-.ticker-track{display:flex;width:max-content}
+.ticker-track{display:flex;width:max-content;height:calc(clamp(18px,2.4vw,28px) + 28px)}
+.ticker.alt .ticker-track{height:calc(clamp(20px,2.6vw,30px) + 28px)}
 .ticker-track span{display:inline-flex;align-items:center;gap:22px;padding:14px 11px;font:900 clamp(18px,2.4vw,28px)/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase}
 .ticker-track span::after{content:"✂";font-weight:400;font-size:.8em}
 .ticker.alt .ticker-track span{font:400 clamp(20px,2.6vw,30px)/1 var(--font-serif);font-style:italic;text-transform:none}
@@ -731,7 +740,7 @@ html.is-loading .loader{display:grid}
 
 footer{background:var(--ink);color:#D8D3C6;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:#fff}
+footer a{color:#fff;display:inline-block;padding:4px 0}
 
 /* Páginas simples (privacidade, 404) */
 .legal main{padding:32px 0 64px}
@@ -757,6 +766,11 @@ footer a{color:#fff}
   .stat b{font-size:24px}
   .kinds{width:100%;justify-content:space-between}
   .kinds button{padding:10px 10px}
+}
+@media print{
+  .loader,.skip,.nav-links,.menu-btn,.tools,.filter,.ticker,.drag-hint{display:none!important}
+  .nav,.filter{position:static}
+  .reveal,.cut{opacity:1!important;transform:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -803,10 +817,27 @@ JS = r"""
 
   // Menu no celular
   var links = document.getElementById("nav-links"), mb = document.getElementById("menu-btn");
-  function menu(open){ links.classList.toggle("open", open); mb.setAttribute("aria-expanded", open ? "true" : "false"); root.style.overflow = open ? "hidden" : ""; }
+  var closeBtn = links.querySelector(".close-menu");
+  function menu(open){
+    links.classList.toggle("open", open); mb.setAttribute("aria-expanded", open ? "true" : "false"); root.style.overflow = open ? "hidden" : "";
+    if(open) closeBtn.focus({ preventScroll: true });
+  }
   mb.addEventListener("click", function(){ menu(true); });
-  links.addEventListener("click", function(e){ if(e.target.closest("a.lnk, .close-menu")) menu(false); });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && links.classList.contains("open")){ menu(false); mb.focus(); } });
+  links.addEventListener("click", function(e){
+    if(!links.classList.contains("open")) return;
+    if(e.target.closest(".close-menu")){ menu(false); mb.focus(); }
+    else if(e.target.closest("a.lnk")) menu(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(!links.classList.contains("open")) return;
+    if(e.key === "Escape"){ menu(false); mb.focus(); }
+    // Com o menu aberto, o Tab dá a volta dentro dele
+    if(e.key === "Tab"){
+      var f = links.querySelectorAll("a, button"), first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
 
   // Tela de carregamento: adesivos + contador, depois a folha rasga para cima
   var loader = document.getElementById("loader");
@@ -1119,7 +1150,7 @@ def json_ld(lang, url):
       "description": u["seo_desc"], "inLanguage": u["html_lang"], "dateModified": LAST_UPDATED.isoformat(),
       "mainEntity": {
         "@type": "Person", "@id": SITE_URL + "/#julio", "name": "Julio Cesar Prava",
-        "alternateName": "Julio Cesar Prado da Silva", "jobTitle": u["job"], "image": SITE_URL + "/og-image.png",
+        "alternateName": "Julio Cesar Prado da Silva", "jobTitle": u["job"], "image": SITE_URL + "/" + OG_IMAGE[lang],
         "url": SITE_URL + "/", "homeLocation": {"@type": "Place", "name": "Brisbane, Queensland, Australia"},
         "nationality": {"@type": "Country", "name": "Brazil"}, "knowsLanguage": ["pt-BR", "en"],
         "knowsAbout": ["Graphic design", "Prepress", "Artificial intelligence", "Critical thinking", "Veganism", "Study abroad in Australia"],
@@ -1133,15 +1164,25 @@ ICONS = '''<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">'''
 
-NOSCRIPT = '<noscript><style>.caret,.filter,.kinds,.search,.loader{display:none!important}.reveal,.cut{opacity:1!important;transform:none!important}</style></noscript>'
+NOSCRIPT = '<noscript><style>.menu-btn,.caret,.filter,.kinds,.search,.loader{display:none!important}.reveal,.cut{opacity:1!important;transform:none!important}</style></noscript>'
 
 FONTS = '''<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">'''
+'''
+_FONT_CSS = ("https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&amp;display=swap",
+             "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap")
+# Não seguram a página: se um dos servidores demorar, o texto já aparece com a fonte reserva
+FONTS += "\n".join(f'<link rel="stylesheet" href="{h}" media="print" onload="this.media=\'all\'">' for h in _FONT_CSS)
+FONTS += "\n<noscript>" + "".join(f'<link rel="stylesheet" href="{h}">' for h in _FONT_CSS) + "</noscript>"
 
 THEME = "#F1EFE8"
+# Nome novo a cada visual: as redes guardam a imagem antiga pelo endereço
+OG_IMAGE = {"pt": "og-colagem.png", "en": "og-colagem-en.png"}
+OG_ALT = {
+  "pt": "Colagem em papel com o nome Julio Cesar Prava e a ilustração dele: cabelo preto, bigode, barba castanha e moletom azul",
+  "en": "Paper collage with the name Julio Cesar Prava and his illustration: black hair, moustache, brown beard and a blue hoodie",
+}
 
 def head_common(lang, extra=""):
     return f"""{FONTS}
@@ -1176,10 +1217,10 @@ def page_github(lang):
 <meta property="og:title" content="{e(u["seo_title"])}">
 <meta property="og:description" content="{e(u["seo_desc"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}/og-image.png">
+<meta property="og:image" content="{SITE_URL}/{OG_IMAGE[lang]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Julio Cesar Prava">
+<meta property="og:image:alt" content="{e(OG_ALT[lang])}">
 <meta property="og:locale" content="{u["og_locale"]}">
 <meta property="og:locale:alternate" content="{UI["en" if lang == "pt" else "pt"]["og_locale"]}">
 <meta property="profile:first_name" content="Julio Cesar">
@@ -1187,7 +1228,7 @@ def page_github(lang):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(u["seo_title"])}">
 <meta name="twitter:description" content="{e(u["seo_desc"])}">
-<meta name="twitter:image" content="{SITE_URL}/og-image.png">
+<meta name="twitter:image" content="{SITE_URL}/{OG_IMAGE[lang]}">
 {lang_detect_script(lang, other)}
 {LOADER_HEAD}
 {head_common(lang)}
@@ -1291,13 +1332,23 @@ def page_privacy(lang):
 <link rel="canonical" href="{SITE_URL}{path}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE_URL}/privacidade/">
 <link rel="alternate" hreflang="en-AU" href="{SITE_URL}/en/privacy/">
+<link rel="alternate" hreflang="en" href="{SITE_URL}/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL}/privacidade/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Julio Cesar Prava">
 <meta property="og:title" content="{e(u["privacy_seo"])}">
 <meta property="og:description" content="{e(u["privacy_desc"])}">
 <meta property="og:url" content="{SITE_URL}{path}">
-<meta property="og:image" content="{SITE_URL}/og-image.png">
+<meta property="og:image" content="{SITE_URL}/{OG_IMAGE[lang]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(OG_ALT[lang])}">
 <meta property="og:locale" content="{u["og_locale"]}">
+<meta property="og:locale:alternate" content="{UI["en" if lang == "pt" else "pt"]["og_locale"]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(u["privacy_seo"])}">
+<meta name="twitter:description" content="{e(u["privacy_desc"])}">
+<meta name="twitter:image" content="{SITE_URL}/{OG_IMAGE[lang]}">
 {ICONS}
 {head_common(lang)}
 </head>
@@ -1345,10 +1396,23 @@ def sitemap():
     alt = (f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE_URL}/"/>'
            f'<xhtml:link rel="alternate" hreflang="en-AU" href="{SITE_URL}/en/"/>'
            f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/"/>')
-    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{d}</lastmod>{alt}</url>" for p in ("/", "/en/")) + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{d}</lastmod></url>" for p in ("/privacidade/", "/en/privacy/"))
+    alt_priv = (f'<xhtml:link rel="alternate" hreflang="pt-BR" href="{SITE_URL}/privacidade/"/>'
+                f'<xhtml:link rel="alternate" hreflang="en-AU" href="{SITE_URL}/en/privacy/"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE_URL}/privacidade/"/>')
+    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{d}</lastmod>{alt}</url>" for p in ("/", "/en/")) + "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{d}</lastmod>{alt_priv}</url>" for p in ("/privacidade/", "/en/privacy/"))
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
             f"{urls}</urlset>\n")
+
+def llms_txt():
+    """Resumo em texto simples, em inglês, tirado dos mesmos dados dos cards."""
+    out = ["# Julio Cesar Prava", "", "> " + UI["en"]["seo_desc"], "",
+           f"- [English]({SITE_URL}/en/)", f"- [Português]({SITE_URL}/)"]
+    for c in CATEGORIES:
+        items = [p for p in ordered(c["id"]) if link_of(p, 1)]
+        if items:
+            out += ["", "## " + c["en"][0], ""] + [f'- [{p["name"][1]}]({link_of(p, 1)}): {p["desc"][1]}' for p in items]
+    return "\n".join(out) + "\n"
 
 # ------------------------------------------------------------------
 # IMAGENS (compartilhamento e ícones), geradas a partir do avatar
@@ -1360,8 +1424,10 @@ def _png(im, path):
 def make_images(out):
     from PIL import Image, ImageDraw, ImageFont
     av = Image.open(os.path.join(ROOT, "assets", "avatar.webp")).convert("RGBA")
-    bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"
+    def font_path(*paths): return next((p for p in paths if os.path.exists(p)), None)
+    win = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    bold = font_path(os.path.join(win, "seguibl.ttf"), os.path.join(win, "ariblk.ttf"), "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+    serif = font_path(os.path.join(win, "georgiai.ttf"), "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf") or bold
     face = av.crop((40, 0, av.width - 40, av.width - 80))
     for size, name, scale in ((64, "favicon.png", .92), (180, "apple-touch-icon.png", .92), (192, "icon-192.png", .92),
                               (512, "icon-512.png", .92), (512, "icon-512-maskable.png", .72)):
@@ -1370,34 +1436,33 @@ def make_images(out):
         f = face.resize((round(face.width * k), round(face.height * k)), Image.LANCZOS)
         bg.paste(f, ((size - f.width) // 2, size - f.height), f)
         _png(bg.convert("RGB"), os.path.join(out, name))
-    if not os.path.exists(bold):
-        print("aviso: fontes DejaVu não encontradas; og-image mantida como está")
+    if not bold:
+        print("aviso: nenhuma fonte encontrada; imagens de compartilhamento mantidas como estão")
         return
-    if not os.path.exists(serif): serif = bold
-    og = Image.new("RGB", (1200, 630), "#F1EFE8")
-    d = ImageDraw.Draw(og)
-    # papel kraft e folha azul atrás do avatar
-    kraft = Image.new("RGBA", (470, 520), "#D9C3A0").rotate(4, expand=True)
-    og.paste(kraft, (680, 70), kraft)
-    blue = Image.new("RGBA", (330, 360), "#2F3DFF").rotate(-6, expand=True)
-    og.paste(blue, (800, 150), blue)
-    # faixa amarela + nome em tiras de papel
-    tag = Image.new("RGBA", (300, 50), "#FFE14A"); ImageDraw.Draw(tag).text((18, 10), "G'DAY, EU SOU", font=ImageFont.truetype(bold, 26), fill="#141414")
-    tag = tag.rotate(2, expand=True, resample=Image.BICUBIC); og.paste(tag, (80, 90), tag)
-    for i, (txt, y, rot) in enumerate((("Julio Cesar", 170, 1.2), ("Prava", 290, -1.4))):
-        fnt = ImageFont.truetype(bold, 96)
-        w = int(d.textlength(txt, font=fnt)) + 40
-        strip = Image.new("RGBA", (w, 122), "#FFFDF8")
-        ImageDraw.Draw(strip).text((20, 4), txt, font=fnt, fill="#141414")
-        strip = strip.rotate(rot, expand=True, resample=Image.BICUBIC)
-        og.paste(strip, (70 + i * 40, y), strip)
-    d.text((86, 450), "design, ideias e boas listas", font=ImageFont.truetype(serif, 34), fill="#55524B")
-    colors = ["#FF5317", "#2F3DFF", "#35C17E", "#FF8CC2", "#FFE14A", "#86CDF7", "#141414"]
-    for i, c in enumerate(colors):
-        d.ellipse((90 + i * 58, 520, 132 + i * 58, 562), fill=c, outline="#141414", width=3)
-    a = av.copy(); a.thumbnail((430, 500))
-    og.paste(a, (1150 - a.width - 40, 630 - a.height), a)
-    _png(og, os.path.join(out, "og-image.png"))
+    for lang, hello, tagline in (("pt", "G'DAY, EU SOU", UI["pt"]["tagline"]), ("en", "G'DAY, I'M", UI["en"]["tagline"])):
+        og = Image.new("RGB", (1200, 630), "#F1EFE8")
+        d = ImageDraw.Draw(og)
+        def paste(im, xy, rot):
+            im = im.rotate(rot, expand=True, resample=Image.BICUBIC); og.paste(im, xy, im)
+        # papel kraft e folha azul atrás do avatar
+        paste(Image.new("RGBA", (470, 520), "#D9C3A0"), (680, 50), 4)
+        paste(Image.new("RGBA", (330, 360), "#2F3DFF"), (790, 110), -6)
+        # faixa amarela + nome em tiras de papel
+        fnt = ImageFont.truetype(bold, 26)
+        tag = Image.new("RGBA", (int(d.textlength(hello, font=fnt)) + 40, 52), "#FFE14A")
+        ImageDraw.Draw(tag).text((20, 26), hello, font=fnt, fill="#141414", anchor="lm")
+        paste(tag, (80, 84), 2)
+        fnt = ImageFont.truetype(bold, 98)
+        for i, (txt, y, rot) in enumerate((("Julio Cesar", 160, 1.2), ("Prava", 292, -1.4))):
+            strip = Image.new("RGBA", (int(d.textlength(txt, font=fnt)) + 44, 122), "#FFFDF8")
+            ImageDraw.Draw(strip).text((22, 94), txt, font=fnt, fill="#141414", anchor="ls")
+            paste(strip, (70 + i * 40, y), rot)
+        d.text((86, 450), tagline, font=ImageFont.truetype(serif, 38), fill="#55524B")
+        for i, c in enumerate(["#FF5317", "#2F3DFF", "#35C17E", "#FF8CC2", "#FFE14A", "#86CDF7", "#141414"]):
+            d.ellipse((90 + i * 58, 530, 132 + i * 58, 572), fill=c, outline="#141414", width=3)
+        a = av.copy(); a.thumbnail((430, 500))
+        og.paste(a, (1150 - a.width - 40, 630 - a.height), a)
+        _png(og, os.path.join(out, OG_IMAGE[lang]))
 
 # ------------------------------------------------------------------
 def write(path, text):
@@ -1419,6 +1484,7 @@ def main():
     write(os.path.join(dist, "manifest.webmanifest"), json.dumps(MANIFEST, ensure_ascii=False, indent=2) + "\n")
     write(os.path.join(dist, "sitemap.xml"), sitemap())
     write(os.path.join(dist, "robots.txt"), f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(os.path.join(dist, "llms.txt"), llms_txt())
     write(os.path.join(dist, "CNAME"), "meusprojetos.biblioverse.org\n")
     shutil.copy(os.path.join(ROOT, "assets", "avatar.webp"), dist)
     make_images(dist)
